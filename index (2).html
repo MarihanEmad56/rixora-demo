@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rixora AI · Hotel Management Workspace</title>
+<meta name="description" content="Rixora AI demo: staff login, tasks, feedback, rooms and rates, owner dashboard and the guest concierge portal. Sample data. Built by Marihan Emad.">
+<meta name="theme-color" content="#f8f6f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23211c18'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23c5a77d' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --espresso:#211c18;
+  --espresso-2:#3b3028;
+  --taupe:#897869;
+  --muted:#81766d;
+  --champagne:#c5a77d;
+  --champagne-2:#d6bf91;
+  --champagne-deep:#9a8060;
+  --ivory:#f8f6f3;
+  --ivory-2:#fffaf2;
+  --white:#fff;
+  --border:#e8e0d6;
+  --border-2:#e8dfd4;
+  --text:#2b241e;
+  --ink:#211c18;
+  --ok:#245344;
+  --ok-bg:#e9f1ec;
+  --warn:#8a6a2a;
+  --warn-bg:#f8f1e2;
+  --prog:#4a4870;
+  --prog-bg:#eeedf5;
+  --danger:#9c3b2e;
+  --danger-bg:#fbeae5;
+  --radius:16px;
+  --shadow:0 18px 50px rgba(42,32,23,.10);
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --display:Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg{display:block;flex:0 0 auto}
+.btn svg{width:15px;height:15px}
+.guest-entry svg{width:17px;height:17px;color:var(--champagne-deep)}
+.card-ico svg{width:17px;height:17px}
+.chip svg{width:14px;height:14px}
+.qr svg,.qr-box svg{display:block}
+.eyebrow{display:block;color:var(--champagne-deep);font-size:.68rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.kicker{display:block;color:var(--champagne-deep);font-size:.66rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.right{margin-left:auto}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:9px;border:1px solid var(--border);background:#fff;font-size:13.5px;font-weight:500;color:var(--text);transition:.16s;white-space:nowrap}
+.btn:hover{border-color:var(--champagne);background:#fffdf9}
+.btn-primary{background:var(--espresso);border-color:var(--espresso);color:#f8f6f3}
+.btn-primary:hover{background:#2f2721;border-color:#2f2721}
+.btn-gold{background:var(--champagne);border-color:var(--champagne);color:#241c14;font-weight:600}
+.btn-gold:hover{background:var(--champagne-2);border-color:var(--champagne-2)}
+.btn-sm{padding:6px 11px;font-size:12.5px;border-radius:7px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.link{color:var(--espresso);border-bottom:1px solid var(--champagne);padding-bottom:1px}
+.link:hover{color:var(--champagne-deep)}
+
+/* ---------- login ---------- */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px);
+  background:radial-gradient(circle at 12% 12%,rgba(197,167,125,.16),transparent 30%),radial-gradient(circle at 90% 85%,rgba(137,120,105,.12),transparent 28%),var(--ivory)}
+.login-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(1120px,100%);min-height:640px;background:#fff;border:1px solid rgba(137,120,105,.25);border-radius:24px;overflow:hidden;box-shadow:0 30px 85px rgba(42,32,23,.17)}
+.login-visual{position:relative;padding:clamp(28px,3.6vw,50px);display:flex;flex-direction:column;justify-content:space-between;color:#fffaf2;
+  background:
+    linear-gradient(180deg,rgba(24,19,16,.72),rgba(24,19,16,.28) 46%,rgba(24,19,16,.8)),
+    radial-gradient(circle at 78% 22%,rgba(197,167,125,.34),transparent 45%),
+    linear-gradient(140deg,#2a2119,#191411 70%);
+  isolation:isolate}
+.login-visual::after{content:"";position:absolute;inset:16px;border:1px solid rgba(225,198,157,.4);border-radius:15px;pointer-events:none}
+.login-visual .brand-row{display:flex;align-items:center;gap:12px;position:relative;z-index:2}
+.mark{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#c5a77d,#9a8060);color:#211c18;font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.login-visual .brand-row span{font-size:1.42rem;font-weight:500;letter-spacing:-.01em}
+.login-visual h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.06;margin:26px 0 14px;letter-spacing:-.01em;position:relative;z-index:2}
+.login-visual p{position:relative;z-index:2;color:rgba(255,250,242,.82);font-size:1rem;max-width:34ch;line-height:1.6}
+.login-visual .vis-foot{position:relative;z-index:2;font-size:.8rem;color:rgba(255,250,242,.6);letter-spacing:.04em}
+.login-form{padding:clamp(26px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center;background:#fff}
+.login-form h1{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--espresso);margin-bottom:6px}
+.login-form .sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.role-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--ivory);border:1px solid var(--border);border-radius:11px;padding:4px;margin-bottom:20px}
+.role-tabs button{padding:9px 6px;border-radius:8px;font-size:.82rem;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.role-tabs button.on{background:#fff;color:var(--espresso);box-shadow:0 2px 8px rgba(42,32,23,.09)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--champagne-deep)}
+.field input,.field select,.field textarea{border:1px solid var(--border);border-radius:9px;padding:11px 12px;font-size:.92rem;background:#fff;color:var(--text);min-width:0}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--champagne);box-shadow:0 0 0 3px rgba(197,167,125,.18)}
+.login-note{font-size:.78rem;color:var(--muted);margin-top:14px;line-height:1.55}
+.login-note b{color:var(--espresso);font-weight:600}
+.guest-entry{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+
+/* ---------- app shell ---------- */
+.app{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--espresso);color:#f8f6f3;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar-head{padding:22px 20px 18px;border-bottom:1px solid rgba(197,167,125,.18)}
+.sidebar-brand{display:flex;align-items:center;gap:11px}
+.sidebar-brand .mark{width:36px;height:36px;font-size:19px;border-radius:9px}
+.sidebar-brand b{font-size:1.06rem;font-weight:600;letter-spacing:-.01em;color:#f8f6f3}
+.sidebar-brand em{display:block;font-style:normal;font-size:.6rem;letter-spacing:.2em;color:rgba(248,246,243,.45);margin-top:2px}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;padding:14px 12px;flex:1}
+.nav-item{display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:9px;border-left:3px solid transparent;color:#e8dfd4;font-size:.88rem;font-weight:500;transition:.16s}
+.nav-item svg{width:17px;height:17px;color:var(--champagne);flex:0 0 auto}
+.nav-item:hover{background:rgba(197,167,125,.12);color:#fff}
+.nav-item.on{background:rgba(197,167,125,.16);color:#e6c99a;border-left-color:var(--champagne);font-weight:700}
+.nav-sep{height:1px;background:rgba(197,167,125,.16);margin:10px 14px}
+.sidebar-foot{padding:14px 18px 18px;border-top:1px solid rgba(197,167,125,.18);font-size:.76rem;color:rgba(248,246,243,.6)}
+.sidebar-foot b{display:block;color:#f8f6f3;font-size:.84rem;font-weight:600;margin-bottom:2px}
+.sidebar-foot .who{margin-bottom:10px}
+.signout{display:inline-flex;align-items:center;gap:7px;color:var(--champagne);font-size:.78rem;font-weight:600}
+.signout:hover{color:#e6c99a}
+.main{min-height:100vh;background:radial-gradient(ellipse at 85% 4%,rgba(197,167,125,.13),transparent 34%),var(--ivory);overflow-x:clip}
+.shell{width:min(1320px,100%);margin:0 auto;padding:clamp(18px,3vw,40px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.brandline{margin-top:4px;color:#51463c;font-family:var(--display);font-size:1rem}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 12px;font-size:.76rem;color:var(--muted)}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.date-chip{display:flex;align-items:center;gap:8px;color:var(--taupe);font-size:.8rem}
+
+/* hero */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:clamp(24px,3.4vw,44px) 0 clamp(18px,2.4vw,30px);border-bottom:1px solid var(--border)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.04;color:var(--espresso);margin:14px 0 14px;letter-spacing:-.015em}
+.hero h1 em{font-style:italic;color:var(--champagne-deep)}
+.hero p{color:#5c5147;max-width:46ch;font-size:.98rem}
+.hero-mark{width:96px;height:96px;border-radius:50%;border:1px solid rgba(197,167,125,.55);display:grid;place-items:center;font-family:var(--serif);font-size:2.6rem;color:var(--champagne);flex:0 0 auto}
+@media(max-width:820px){.hero-mark{display:none}}
+
+.section{padding-top:clamp(20px,2.6vw,34px)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-family:var(--display);font-size:1.34rem;color:var(--espresso);margin-top:6px}
+.section-note{font-size:.7rem;letter-spacing:.16em;color:var(--champagne-deep);font-weight:700;text-transform:uppercase}
+
+/* numbered cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+.card-link{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:.18s;min-height:200px}
+.card-link:hover{border-color:var(--champagne);transform:translateY(-2px);box-shadow:0 18px 40px rgba(42,32,23,.08)}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.card-num{font-family:var(--display);font-size:.9rem;color:var(--champagne-deep)}
+.card-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(197,167,125,.16);color:var(--champagne-deep)}
+.card-link h3{font-family:var(--display);font-size:1.16rem;color:var(--espresso);margin-top:2px}
+.card-link p{font-size:.86rem;color:var(--muted);line-height:1.55}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--champagne-deep)}
+
+/* panels, stats, tables */
+.panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.panel-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-head h3{font-family:var(--display);font-size:1.05rem;color:var(--espresso)}
+.panel-head .sub{font-size:.78rem;color:var(--muted);margin-top:2px}
+.panel-body{padding:16px 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.stat .n{font-family:var(--display);font-size:1.7rem;line-height:1.1;color:var(--espresso)}
+.stat .l{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne-deep);font-weight:700;margin-top:6px}
+.stat .d{font-size:.76rem;color:var(--muted);margin-top:4px}
+.tbl{display:flex;flex-direction:column}
+.tr{display:grid;gap:12px;align-items:center;padding:13px 18px;border-top:1px solid var(--border);font-size:.87rem}
+.tr:first-child{border-top:0}
+.tr.th{background:var(--ivory);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--champagne-deep);font-weight:700;padding:10px 18px}
+.tr .cell-strong{font-weight:600;color:var(--espresso)}
+.tr .sub{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}
+.tr .actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.tr.c-rooms{grid-template-columns:1.5fr .7fr .55fr .55fr .9fr .8fr .9fr}
+.tr.c-staff{grid-template-columns:1.2fr 1.2fr 1fr 1.4fr .8fr}
+.tr.c-qr{grid-template-columns:1fr 1.3fr 1.1fr .8fr 1.3fr}
+.tr.c-hotels{grid-template-columns:1.6fr .8fr .5fr .7fr .8fr .7fr .6fr 1fr}
+.tr.c-tasks{grid-template-columns:1fr}
+@media(max-width:780px){
+  .tr.th{display:none}
+  .tr,.tr.c-rooms,.tr.c-staff,.tr.c-qr,.tr.c-hotels{grid-template-columns:1fr 1fr;gap:9px 12px;padding:14px 16px}
+  .tr .actions{grid-column:1/-1;justify-content:flex-start}
+  .tr [data-label]{display:flex;flex-direction:column;gap:1px}
+  .tr [data-label]::before{content:attr(data-label);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne-deep);font-weight:700}
+}
+
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.pill.open{background:var(--warn-bg);color:var(--warn);border-color:rgba(138,106,42,.24)}
+.pill.prog{background:var(--prog-bg);color:var(--prog);border-color:rgba(74,72,112,.2)}
+.pill.done{background:var(--ok-bg);color:var(--ok);border-color:rgba(36,83,68,.2)}
+.pill.crit{background:var(--danger-bg);color:var(--danger);border-color:rgba(156,59,46,.22)}
+.pill.muted{background:var(--ivory);color:var(--muted);border-color:var(--border)}
+.pill.pro{background:rgba(197,167,125,.18);color:#6d5439;border-color:rgba(197,167,125,.4)}
+.pill.basic{background:var(--ivory);color:var(--muted);border-color:var(--border)}
+.pill.trial{background:var(--warn-bg);color:var(--warn);border-color:rgba(138,106,42,.24)}
+
+/* task cards */
+.task-list{display:flex;flex-direction:column}
+.task{display:flex;gap:14px;padding:16px 18px;border-top:1px solid var(--border);align-items:flex-start}
+.task:first-child{border-top:0}
+.task .main{flex:1;min-width:0}
+.task .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.task .title{font-weight:600;color:var(--espresso);font-size:.95rem}
+.task .meta{font-size:.78rem;color:var(--muted)}
+.task .sum{font-size:.85rem;color:#5c5147;margin-top:6px;line-height:1.5}
+.task .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.task{flex-direction:column;gap:10px}.task .acts{justify-content:flex-start}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:.78rem;color:var(--muted);font-weight:500}
+.filters button.on{border-color:var(--espresso);background:var(--espresso);color:#f8f6f3}
+.empty{padding:38px 20px;text-align:center;color:var(--muted);font-size:.88rem}
+.empty b{display:block;color:var(--espresso);font-size:.98rem;margin-bottom:6px;font-family:var(--display)}
+
+/* guest portal */
+.portal{min-height:100vh;background:#fafaf9;display:flex;flex-direction:column;color:#1c1917}
+.portal-head{width:min(100% - 32px,1080px);margin:0 auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e7e5e4;flex-wrap:wrap}
+.portal-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;color:#17392f}
+.portal-brand .mark{width:34px;height:34px;font-size:17px;border-radius:9px;background:linear-gradient(150deg,#245344,#17392f);color:#f5efdf}
+.portal-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.room-badge{border:1px solid #d6d3d1;border-radius:999px;padding:6px 12px;color:#57534e;background:#fff;font-size:.8rem}
+.portal-main{width:min(100% - 32px,1080px);margin:0 auto;padding:22px 0 40px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.portal-main{grid-template-columns:1fr;gap:14px}.portal-main .chat{order:-1}}
+.pcard{background:#fff;border:1px solid #e7e5e4;border-radius:18px;box-shadow:0 10px 30px rgba(28,25,23,.06)}
+.pcard-head{padding:16px 18px 0}
+.pcard-head h2{font-family:var(--display);font-size:1.2rem;color:#17392f;line-height:1.25}
+.pcard-head .city{font-size:.8rem;color:#78716c;margin-top:3px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #f0eeec;font-size:.85rem}
+.kv span{color:#78716c}
+.kv b{font-weight:600;text-align:right;color:#292524}
+.req{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid #f0eeec;font-size:.84rem}
+.req .body{flex:1;min-width:0}
+.req .t{font-weight:600;color:#292524}
+.req .m{font-size:.76rem;color:#78716c;margin-top:2px}
+.sdot{width:7px;height:7px;border-radius:50%;margin-top:6px;flex:0 0 auto}
+.sdot.open{background:#b99a67}.sdot.prog{background:#6b6a94}.sdot.done{background:#245344}
+.chat{display:flex;flex-direction:column;height:min(72vh,640px);min-height:460px;background:#fff;border:1px solid #e7e5e4;border-radius:18px;box-shadow:0 10px 30px rgba(28,25,23,.06);overflow:hidden;min-width:0}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #f0eeec}
+.chat-head .who{font-weight:700;color:#17392f;font-size:.92rem}
+.chat-head .status{font-size:.74rem;color:#78716c;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head .live{width:6px;height:6px;border-radius:50%;background:#245344;flex:0 0 auto}
+.chat-head .badge{margin-left:auto;font-size:.7rem;color:#78716c;border:1px solid #e7e5e4;border-radius:999px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
+.chat-log{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 16px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.msg{max-width:88%;font-size:.9rem;line-height:1.55;min-width:0}
+.msg .bubble{padding:11px 14px;border-radius:14px;overflow-wrap:anywhere}
+.msg.bot .bubble{background:#f5f5f4;border-bottom-left-radius:5px}
+.msg.guest{align-self:flex-end}
+.msg.guest .bubble{background:#17392f;color:#f7f5ef;border-bottom-right-radius:5px}
+.msg .src{display:block;margin-top:6px;font-size:.7rem;color:#a8a29e;letter-spacing:.01em}
+.msg.guest .src{text-align:right;color:rgba(247,245,239,.55)}
+.lines{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.line{display:flex;gap:9px;align-items:baseline}
+.line::before{content:"";width:3px;height:3px;border-radius:50%;background:#d6d3d1;flex:0 0 auto;transform:translateY(-3px)}
+.line .k{font-weight:600;white-space:nowrap}
+.line .v{color:#57534e}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 12px}
+.chip-q{font-size:.78rem;border:1px solid #e7e5e4;border-radius:999px;padding:6px 11px;color:#57534e;background:#fff;text-align:left}
+.chip-q:hover{border-color:#b99a67;color:#17392f;background:#fdfcf9}
+.composer{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid #f0eeec}
+.composer input{flex:1;border:1px solid #e7e5e4;border-radius:11px;padding:11px 13px;background:#fafaf9;font-size:.9rem;min-width:0}
+.composer input:focus{outline:none;background:#fff;border-color:#b99a67}
+.composer .send{width:42px;height:42px;border-radius:11px;background:#17392f;color:#f5efdf;display:grid;place-items:center;flex:0 0 auto}
+@media(max-width:560px){.chips .chip-q:nth-child(n+4){display:none}}
+
+/* owner bits */
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:6px}
+.chart .bar{flex:1;position:relative;background:#f4eee6;border-radius:4px 4px 2px 2px;min-height:3px}
+.chart .bar i{position:absolute;left:0;right:0;bottom:0;background:var(--champagne);border-radius:4px 4px 2px 2px}
+.chart .bar span{position:absolute;left:0;right:0;bottom:-19px;text-align:center;font-size:.58rem;color:var(--muted)}
+.chart-wrap{padding-bottom:22px}
+@media(max-width:560px){.chart .bar span{display:none}.chart .bar:nth-child(1) span,.chart .bar:nth-child(7) span,.chart .bar:nth-child(14) span{display:block}}
+.act{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--border);font-size:.84rem}
+.act:first-child{border-top:0}
+.act .when{margin-left:auto;color:var(--muted);font-size:.76rem;white-space:nowrap}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(33,28,24,.42)}
+.modal-card{background:#fff;border-radius:18px;border:1px solid var(--border);width:100%;max-width:400px;padding:22px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modal-card h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--espresso);margin-bottom:4px}
+.modal-card .sub{font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.qr-box{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;display:grid;place-items:center}
+.qr-box svg{width:100%;max-width:220px;height:auto;display:block;shape-rendering:crispEdges}
+.pass-meta{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:.78rem;color:var(--muted)}
+.pass-meta code{display:block;background:var(--ivory);border:1px solid var(--border);border-radius:7px;padding:6px 8px;word-break:break-all;color:var(--text)}
+.stars{display:flex;gap:4px;margin:6px 0 2px}
+.stars button{color:#d6d3d1;padding:2px}
+.stars button.on{color:var(--champagne-deep)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--espresso);color:#f8f6f3;padding:10px 16px;border-radius:9px;font-size:.85rem;z-index:90;box-shadow:0 14px 34px rgba(33,28,24,.3)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* responsive shell */
+.mobile-nav{display:none}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;flex-direction:row;align-items:center;gap:8px;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .sidebar-head{padding:12px 8px;border:0;flex:0 0 auto}
+  .sidebar-brand em{display:none}
+  .sidebar-brand b{font-size:.95rem}
+  .sidebar-nav{flex-direction:row;padding:8px 4px;gap:4px;flex:0 0 auto}
+  .nav-item{padding:8px 11px;border-left:0;border-bottom:2px solid transparent;font-size:.8rem;white-space:nowrap}
+  .nav-item.on{border-left:0;border-bottom-color:var(--champagne)}
+  .nav-item span{display:none}
+  .nav-sep{display:none}
+  .sidebar-foot{display:none}
+  .shell{padding:16px 16px 34px}
+  .login-card{grid-template-columns:1fr;min-height:0}
+  .login-visual{min-height:230px;padding:26px}
+  .login-visual h2{font-size:1.9rem;margin:16px 0 10px}
+  .login-visual p{font-size:.9rem}
+}
+@media(max-width:420px){
+  .nav-item svg{width:16px;height:16px}
+  .topbar{gap:8px}
+  .brandline{font-size:.9rem}
+}
+.footer-note{padding:18px 0 6px;font-size:.76rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--border);margin-top:26px}
+.footer-note a{border-bottom:1px solid var(--champagne)}
+.footer-note button{border-bottom:1px solid var(--champagne);color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   Rixora AI demo · sample data
+   All hotels, rooms, rates, guests and requests below are sample
+   data written for this demo. Nothing here is connected to a live
+   hotel system.
+   ============================================================ */
+
+/* ---- QR encoder (byte mode, EC level L, mask 0) ----
+   Verified against a reference encoder for versions 1–10. */
+var QR = (function () {
+  var BLOCKS = {
+    1:[1,19,0,0,7], 2:[1,34,0,0,10], 3:[1,55,0,0,15], 4:[1,80,0,0,20], 5:[1,108,0,0,26],
+    6:[2,68,0,0,18], 7:[2,78,0,0,20], 8:[2,97,0,0,24], 9:[2,116,0,0,30], 10:[2,68,2,69,18]
+  };
+  var POS = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  var CAP = {};
+  (function () { for (var v = 1; v <= 10; v++) { var b = BLOCKS[v]; CAP[v] = b[0] * b[1] + b[2] * b[3]; } })();
+  var G15 = 0x537, G18 = 0x1f25;
+
+  function utf8bytes(str) {
+    var out = [], i, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c < 0xdc00 && i + 1 < str.length) {
+        var c2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+  function bitLen(n) { var c = 0; while (n !== 0) { c++; n >>>= 1; } return c; }
+  function bch(data, gen) {
+    var d = data << (bitLen(gen) - 1);
+    while (bitLen(d) - bitLen(gen) >= 0) d ^= (gen << (bitLen(d) - bitLen(gen)));
+    return (data << (bitLen(gen) - 1)) | d;
+  }
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+  function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+  function genPoly(n) {
+    var poly = [1];
+    for (var i = 0; i < n; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      for (var j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gmul(poly[j], EXP[i]); }
+      poly = next;
+    }
+    return poly;
+  }
+  function rsEc(data, ecCount) {
+    var gen = genPoly(ecCount);
+    var res = data.concat(new Array(ecCount).fill(0));
+    for (var i = 0; i < data.length; i++) {
+      var factor = res[i];
+      if (factor !== 0) for (var j = 0; j < gen.length; j++) res[i + j] ^= gmul(gen[j], factor);
+    }
+    return res.slice(data.length);
+  }
+  function codewordsFor(bytes) {
+    var version = null, i, k;
+    for (i = 1; i <= 10; i++) {
+      var needed = 4 + (i < 10 ? 8 : 16) + bytes.length * 8;
+      if (needed <= CAP[i] * 8) { version = i; break; }
+    }
+    if (!version) throw new Error('QR payload too long');
+    var bits = [];
+    function put(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1); }
+    put(4, 4);
+    put(bytes.length, version < 10 ? 8 : 16);
+    for (i = 0; i < bytes.length; i++) put(bytes[i], 8);
+    var cap = CAP[version] * 8;
+    for (i = 0; i < 4 && bits.length < cap; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var data = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var byte = 0;
+      for (k = 0; k < 8; k++) byte = (byte << 1) | bits[i + k];
+      data.push(byte);
+    }
+    var pads = [0xec, 0x11], p = 0;
+    while (data.length < CAP[version]) data.push(pads[p++ % 2]);
+    var spec = BLOCKS[version], ecPer = spec[4], blocks = [], offset = 0;
+    for (i = 0; i < spec[0]; i++) { blocks.push(data.slice(offset, offset + spec[1])); offset += spec[1]; }
+    for (i = 0; i < spec[2]; i++) { blocks.push(data.slice(offset, offset + spec[3])); offset += spec[3]; }
+    var ecs = blocks.map(function (b) { return rsEc(b, ecPer); });
+    var maxDc = Math.max.apply(null, blocks.map(function (b) { return b.length; }));
+    var maxEc = Math.max.apply(null, ecs.map(function (b) { return b.length; }));
+    var out = [];
+    for (i = 0; i < maxDc; i++) for (var r = 0; r < blocks.length; r++) if (i < blocks[r].length) out.push(blocks[r][i]);
+    for (i = 0; i < maxEc; i++) for (var r2 = 0; r2 < ecs.length; r2++) if (i < ecs[r2].length) out.push(ecs[r2][i]);
+    return { version: version, data: out };
+  }
+  function matrix(bytes) {
+    var enc = codewordsFor(bytes), version = enc.version, data = enc.data;
+    var size = version * 4 + 17, m = [], r, c;
+    for (r = 0; r < size; r++) m.push(new Array(size).fill(null));
+    function finder(row, col) {
+      for (var i = -1; i <= 7; i++) for (var j = -1; j <= 7; j++) {
+        var rr = row + i, cc = col + j;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        m[rr][cc] = (i >= 0 && i <= 6 && (j === 0 || j === 6)) || (j >= 0 && j <= 6 && (i === 0 || i === 6)) || (i >= 2 && i <= 4 && j >= 2 && j <= 4);
+      }
+    }
+    finder(0, 0); finder(size - 7, 0); finder(0, size - 7);
+    var pos = POS[version];
+    for (var a = 0; a < pos.length; a++) for (var b = 0; b < pos.length; b++) {
+      var cr = pos[a], cc2 = pos[b];
+      if (m[cr][cc2] !== null) continue;
+      for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++)
+        m[cr + dr][cc2 + dc] = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+    }
+    for (var i8 = 8; i8 < size - 8; i8++) {
+      if (m[i8][6] === null) m[i8][6] = (i8 % 2 === 0);
+      if (m[6][i8] === null) m[6][i8] = (i8 % 2 === 0);
+    }
+    var fmt = bch(0x08, G15) ^ 0x5412;
+    for (var i = 0; i < 15; i++) {
+      var mod = ((fmt >> i) & 1) === 1;
+      if (i < 6) m[i][8] = mod; else if (i < 8) m[i + 1][8] = mod; else m[size - 15 + i][8] = mod;
+      if (i < 8) m[8][size - i - 1] = mod; else if (i < 9) m[8][15 - i] = mod; else m[8][15 - i - 1] = mod;
+    }
+    m[size - 8][8] = true;
+    if (version >= 7) {
+      var vbits = bch(version, G18);
+      for (var v1 = 0; v1 < 18; v1++) {
+        var vmod = ((vbits >> v1) & 1) === 1;
+        m[Math.floor(v1 / 3)][v1 % 3 + size - 11] = vmod;
+        m[v1 % 3 + size - 11][Math.floor(v1 / 3)] = vmod;
+      }
+    }
+    var inc = -1, row = size - 1, bitIndex = 7, byteIndex = 0;
+    for (var col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col -= 1;
+      while (true) {
+        for (c = 0; c < 2; c++) {
+          if (m[row][col - c] === null) {
+            var dark = false;
+            if (byteIndex < data.length) dark = ((data[byteIndex] >>> bitIndex) & 1) === 1;
+            if ((row + col - c) % 2 === 0) dark = !dark;
+            m[row][col - c] = dark;
+            bitIndex -= 1;
+            if (bitIndex === -1) { byteIndex += 1; bitIndex = 7; }
+          }
+        }
+        row += inc;
+        if (row < 0 || row >= size) { row -= inc; inc = -inc; break; }
+      }
+    }
+    return m;
+  }
+  return { encode: function (text) { return matrix(utf8bytes(text)); } };
+})();
+
+function qrSvg(text, scale) {
+  var m = QR.encode(text), n = m.length, s = scale || 4;
+  var parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + n + ' ' + n + '" width="' + (n * s) + '" height="' + (n * s) + '" role="img" aria-label="QR code for this room pass">'];
+  for (var y = 0; y < n; y++) {
+    var run = 0, start = 0;
+    for (var x = 0; x <= n; x++) {
+      if (x < n && m[y][x]) { if (run === 0) start = x; run++; }
+      else if (run > 0) { parts.push('<rect x="' + start + '" y="' + y + '" width="' + run + '" height="1" fill="#3d2a28"/>'); run = 0; }
+    }
+  }
+  parts.push('</svg>');
+  return parts.join('');
+}
+
+/* ---- hotels ---- */
+var HOTELS = [
+  {
+    id: 'montaza',
+    name: 'Rixos Montaza Alexandria',
+    city: 'Alexandria',
+    plan: 'Pro',
+    planPrice: 149,
+    address: 'El Montazah palace grounds, Alexandria, Egypt',
+    stay: { guest: 'Sarah Mitchell', room: '412', floor: '4', from: '26 Dec', to: '29 Dec', nights: 3 },
+    checkin: '15:00', checkout: '12:00',
+    lateCheckout: '14:00 on request, free when the room is still free',
+    wifi: { ssid: 'Rixos-Montaza', password: 'Montaza-Guest', note: 'Free in the rooms and in all public areas' },
+    parking: 'Free valet parking for in-house guests',
+    roomTypes: [
+      { id: 'dlx-garden', name: 'Deluxe Garden View', view: 'Garden', size: 34, guests: 2, bed: 'King or twin', rate: 185, breakfast: true, open: true, features: ['Balcony', 'Walk-in shower'] },
+      { id: 'dlx-sea', name: 'Deluxe Sea View', view: 'Sea', size: 34, guests: 2, bed: 'King or twin', rate: 225, breakfast: true, open: true, features: ['Balcony', 'Sea-facing windows'] },
+      { id: 'prem-sea', name: 'Premium Sea View', view: 'Sea', size: 42, guests: 3, bed: 'King', rate: 285, breakfast: true, open: true, features: ['Corner balcony', 'Coffee machine', 'Extra bed on request'] },
+      { id: 'family-suite', name: 'Family Suite', view: 'Garden', size: 62, guests: 4, bed: 'King + two singles', rate: 390, breakfast: true, open: true, features: ['Two rooms', 'Two bathrooms'] },
+      { id: 'royal-suite', name: 'Royal Suite', view: 'Sea', size: 96, guests: 4, bed: 'King', rate: 640, breakfast: true, open: false, features: ['Terrace', 'Living room', 'Butler service'] }
+    ],
+    facilities: [
+      { name: 'Private beach', hours: '07:00–19:00', note: 'Towels and sun beds at the beach hut' },
+      { name: 'Outdoor pool', hours: '08:00–18:00', note: 'Heated in winter' },
+      { name: 'Indoor pool', hours: '06:00–22:00', note: 'Adults only after 20:00' },
+      { name: 'Gym', hours: '06:00–22:00', note: 'Cardio and weights, guests 16 and over' },
+      { name: 'Anjana Spa', hours: '10:00–22:00', note: 'Treatments are booked at the spa desk' },
+      { name: 'Kids club', hours: '09:00–18:00', note: 'Ages 4 to 12, parents sign in at the door' },
+      { name: 'Tennis courts', hours: '07:00–21:00', note: 'Rackets and balls at the sports desk' },
+      { name: 'Room service', hours: '24 hours', note: 'Dial 0 from the room phone' }
+    ],
+    restaurants: [
+      { name: 'Olea', kind: 'Main restaurant, international buffet', hours: ['Breakfast 06:30–10:30', 'Lunch 13:00–15:30', 'Dinner 19:00–22:30'], note: 'Included for all-inclusive guests' },
+      { name: 'La Brise', kind: 'Seafood, à la carte', hours: ['Dinner 19:00–23:00'], note: 'Reservation at the desk, smart casual' },
+      { name: 'Café Trianon', kind: 'Lobby café', hours: ['08:00–00:00'], note: 'Pastries, coffee and light plates' },
+      { name: 'Pool bar', kind: 'Drinks and light lunch', hours: ['10:00–18:00'], note: 'Next to the outdoor pool' }
+    ],
+    roomNumbers: ['402', '412', '415', '420', '506', '511', '603', '610'],
+    staff: [
+      { name: 'Nour Hassan', role: 'Housekeeping supervisor', dept: 'HOUSEKEEPING', email: 'nour.hassan@montaza.example', active: true },
+      { name: 'Ahmed Sabry', role: 'Maintenance technician', dept: 'MAINTENANCE', email: 'ahmed.sabry@montaza.example', active: true },
+      { name: 'Karim Adel', role: 'Food and beverage lead', dept: 'FOOD_BEVERAGE', email: 'karim.adel@montaza.example', active: true },
+      { name: 'Mona Fouad', role: 'Front office manager', dept: 'OTHER', email: 'mona.fouad@montaza.example', active: true }
+    ],
+    usage: { messages: 2840, bot: 2483, tasksCreated: 412, tasksDone: 389, daily: [186, 204, 173, 221, 240, 198, 232, 261, 214, 189, 247, 268, 233, 274] },
+    reviews: [
+      { rating: 5, text: 'Asked about a late checkout at midnight and had an answer in seconds. The towels arrived before I finished unpacking.', guest: 'Sarah M.', room: '412', category: 'Service', daysAgo: 1 },
+      { rating: 4, text: 'Breakfast times were right every time I asked. The pool bar closes earlier than I expected.', guest: 'Tarek A.', room: '506', category: 'Facilities', daysAgo: 3 },
+      { rating: 5, text: 'The room description matched exactly what I booked, sea view and all.', guest: 'Elena P.', room: '420', category: 'Rooms', daysAgo: 6 }
+    ]
+  },
+  {
+    id: 'alamein',
+    name: 'Rixos Premium Alamein',
+    city: 'El Alamein',
+    plan: 'Pro',
+    planPrice: 149,
+    address: 'New Alamein City waterfront, El Alamein, Egypt',
+    stay: { guest: 'Omar Haddad', room: '2214', floor: '2', from: '24 Dec', to: '31 Dec', nights: 7 },
+    checkin: '15:00', checkout: '12:00',
+    lateCheckout: '13:00 on request, subject to availability',
+    wifi: { ssid: 'Rixos-Premium-Alamein', password: 'Alamein-Premium', note: 'Free in the rooms, beach and lobby' },
+    parking: 'Underground parking, free for guests',
+    roomTypes: [
+      { id: 'prem-garden', name: 'Premium Garden Room', view: 'Garden', size: 38, guests: 2, bed: 'King or twin', rate: 210, breakfast: true, open: true, features: ['Terrace', 'Rain shower'] },
+      { id: 'prem-sea', name: 'Premium Sea View', view: 'Sea', size: 38, guests: 3, bed: 'King or twin', rate: 265, breakfast: true, open: true, features: ['Terrace', 'Sea view'] },
+      { id: 'swimup', name: 'Swim-up Room', view: 'Pool', size: 40, guests: 2, bed: 'King', rate: 315, breakfast: true, open: true, features: ['Direct pool access from the terrace'] },
+      { id: 'dlx-suite-sea', name: 'Deluxe Suite Sea View', view: 'Sea', size: 58, guests: 4, bed: 'King + sofa bed', rate: 360, breakfast: true, open: true, features: ['Separate living room', 'Two bathrooms'] },
+      { id: 'family-2bed', name: 'Two-Bedroom Family Suite', view: 'Garden', size: 84, guests: 5, bed: 'King + two singles', rate: 470, breakfast: true, open: true, features: ['Two bedrooms', 'Kitchenette'] }
+    ],
+    facilities: [
+      { name: 'Private beach', hours: '07:00–19:00', note: 'Long sandy beach with a lifeguard on duty' },
+      { name: 'Three outdoor pools', hours: '08:00–18:00', note: 'One is adults only' },
+      { name: 'Aqua park', hours: '10:00–17:00', note: 'Slides for guests 1.2 m and taller' },
+      { name: 'Gym', hours: '06:00–23:00', note: 'In the wellness building' },
+      { name: 'Spa', hours: '10:00–22:00', note: 'Hammam, sauna and massage' },
+      { name: 'Kids club', hours: '09:00–18:00', note: 'Ages 4 to 12' },
+      { name: 'Tennis courts', hours: '07:00–21:00', note: 'Floodlit after 18:00' },
+      { name: 'Shuttle to Alamein downtown', hours: 'Every two hours, 09:00–21:00', note: 'Book at the concierge desk' }
+    ],
+    restaurants: [
+      { name: 'Aura', kind: 'Main restaurant, buffet', hours: ['Breakfast 06:30–10:30', 'Lunch 12:30–15:00', 'Dinner 19:00–22:30'], note: 'All-inclusive guests eat here' },
+      { name: 'Salt & Sea', kind: 'Seafood, à la carte', hours: ['Dinner 19:00–23:00'], note: 'On the beach, reservation needed' },
+      { name: 'Basilico', kind: 'Italian, à la carte', hours: ['Dinner 19:00–23:00'], note: 'Family friendly' },
+      { name: 'Sunset Bar', kind: 'Bar and snacks', hours: ['11:00–23:00'], note: 'Live music on Fridays' }
+    ],
+    roomNumbers: ['2108', '2214', '2220', '2305', '2411', '2502', '2608', '2715'],
+    staff: [
+      { name: 'Hala Mansour', role: 'Housekeeping supervisor', dept: 'HOUSEKEEPING', email: 'hala.mansour@alamein.example', active: true },
+      { name: 'Youssef Ragab', role: 'Maintenance technician', dept: 'MAINTENANCE', email: 'youssef.ragab@alamein.example', active: true },
+      { name: 'Dina Kamal', role: 'Food and beverage lead', dept: 'FOOD_BEVERAGE', email: 'dina.kamal@alamein.example', active: true },
+      { name: 'Sherif Nabil', role: 'Guest relations manager', dept: 'OTHER', email: 'sherif.nabil@alamein.example', active: true }
+    ],
+    usage: { messages: 2110, bot: 1861, tasksCreated: 301, tasksDone: 286, daily: [141, 158, 132, 169, 188, 151, 176, 194, 162, 143, 187, 201, 174, 206] },
+    reviews: [
+      { rating: 5, text: 'The swim-up room was worth it. Requests went straight to the right team, no phone calls.', guest: 'Omar H.', room: '2214', category: 'Rooms', daysAgo: 2 },
+      { rating: 4, text: 'Aqua park hours were clear from the chat. Would like the shuttle times in the chat too.', guest: 'Mariam S.', room: '2305', category: 'Facilities', daysAgo: 4 },
+      { rating: 5, text: 'Fast answers about the beach and the spa, and the towels came in ten minutes.', guest: 'Khaled R.', room: '2411', category: 'Service', daysAgo: 8 }
+    ]
+  },
+  {
+    id: 'sharm',
+    name: 'Rixos Sharm El Sheikh',
+    city: 'Sharm El Sheikh',
+    plan: 'Pro',
+    planPrice: 149,
+    address: 'Nabq Bay, Sharm El Sheikh, Egypt',
+    stay: { guest: 'Daniel Weber', room: '1128', floor: '1', from: '22 Dec', to: '30 Dec', nights: 8 },
+    checkin: '14:00', checkout: '12:00',
+    lateCheckout: '15:00 for half the nightly rate, when the room is free',
+    wifi: { ssid: 'Rixos-Sharm', password: 'Sharm-Reef-2026', note: 'Free in the rooms and around the pools' },
+    parking: 'Free parking at the entrance gate',
+    roomTypes: [
+      { id: 'dlx-garden', name: 'Deluxe Garden Room', view: 'Garden', size: 36, guests: 2, bed: 'King or twin', rate: 195, breakfast: true, open: true, features: ['Patio', 'Walk-in shower'] },
+      { id: 'dlx-sea', name: 'Deluxe Sea View', view: 'Sea', size: 36, guests: 3, bed: 'King or twin', rate: 240, breakfast: true, open: true, features: ['Balcony', 'Reef view'] },
+      { id: 'prem-sea', name: 'Premium Sea View', view: 'Sea', size: 44, guests: 3, bed: 'King', rate: 300, breakfast: true, open: true, features: ['Corner balcony', 'Nespresso machine'] },
+      { id: 'junior-suite', name: 'Junior Suite', view: 'Sea', size: 60, guests: 4, bed: 'King + sofa bed', rate: 375, breakfast: true, open: true, features: ['Living area', 'Two bathrooms'] },
+      { id: 'pool-villa', name: 'Villa with Private Pool', view: 'Sea', size: 120, guests: 4, bed: 'King', rate: 780, breakfast: true, open: true, features: ['Private pool', 'Terrace', 'Butler service'] }
+    ],
+    facilities: [
+      { name: 'House reef beach', hours: '07:00–18:00', note: 'Snorkelling gear at the dive centre' },
+      { name: 'Five outdoor pools', hours: '08:00–18:00', note: 'Two are adults only' },
+      { name: 'Dive centre', hours: '08:00–17:00', note: 'PADI courses and guided reef trips' },
+      { name: 'Gym', hours: '24 hours', note: 'Room key access' },
+      { name: 'Spa', hours: '10:00–22:00', note: 'Massage, hammam and sauna' },
+      { name: 'Kids club', hours: '09:00–19:00', note: 'Ages 4 to 12, evening programme until 22:00' },
+      { name: 'Tennis and squash', hours: '07:00–22:00', note: 'Booking at the sports desk' }
+    ],
+    restaurants: [
+      { name: 'Nabq', kind: 'Main restaurant, buffet', hours: ['Breakfast 06:00–10:30', 'Lunch 12:30–15:00', 'Dinner 18:30–22:30'], note: 'All-inclusive guests eat here' },
+      { name: 'El Fanar', kind: 'Seafood, à la carte', hours: ['Dinner 19:00–23:00'], note: 'Overlooking the reef' },
+      { name: 'La Casa', kind: 'Italian, à la carte', hours: ['Dinner 19:00–23:00'], note: 'Reservation at the desk' },
+      { name: 'Bedouin tent', kind: 'Grill and shisha', hours: ['18:00–23:00'], note: 'On the beach, cash-free' },
+      { name: 'Lobby bar', kind: 'Bar', hours: ['24 hours'], note: 'Coffee, tea and cocktails' }
+    ],
+    roomNumbers: ['1102', '1128', '1136', '1210', '1245', '1308', '1412', '1520'],
+    staff: [
+      { name: 'Rania Fouad', role: 'Housekeeping supervisor', dept: 'HOUSEKEEPING', email: 'rania.fouad@sharm.example', active: true },
+      { name: 'Tamer Zaki', role: 'Maintenance technician', dept: 'MAINTENANCE', email: 'tamer.zaki@sharm.example', active: true },
+      { name: 'Sara Wagih', role: 'Food and beverage lead', dept: 'FOOD_BEVERAGE', email: 'sara.wagih@sharm.example', active: true },
+      { name: 'Ihab Fathy', role: 'Duty manager', dept: 'OTHER', email: 'ihab.fathy@sharm.example', active: true },
+      { name: 'Nadia Shawky', role: 'Housekeeping attendant', dept: 'HOUSEKEEPING', email: 'nadia.shawky@sharm.example', active: true }
+    ],
+    usage: { messages: 3260, bot: 2905, tasksCreated: 468, tasksDone: 441, daily: [212, 234, 198, 251, 276, 229, 268, 291, 247, 218, 283, 306, 262, 318] },
+    reviews: [
+      { rating: 5, text: 'Dive centre hours and the reef rules were answered straight away. No waiting at reception.', guest: 'Daniel W.', room: '1128', category: 'Facilities', daysAgo: 1 },
+      { rating: 5, text: 'The villa was exactly as described, private pool included.', guest: 'Anja K.', room: '1520', category: 'Rooms', daysAgo: 5 },
+      { rating: 4, text: 'Room service took a little long one night, but the team followed up the next morning.', guest: 'Peter L.', room: '1210', category: 'Service', daysAgo: 9 }
+    ]
+  },
+  {
+    id: 'makadi',
+    name: 'Club Privé Makadi Bay',
+    city: 'Makadi Bay',
+    plan: 'Basic',
+    planPrice: 79,
+    address: 'Makadi Bay, Red Sea, Egypt',
+    stay: { guest: 'Leila Mansour', room: '207', floor: '2', from: '25 Dec', to: '28 Dec', nights: 3 },
+    checkin: '15:00', checkout: '11:00',
+    lateCheckout: 'Not offered in high season',
+    wifi: { ssid: 'Club-Prive', password: 'Makadi-Bay', note: 'Free in the lobby and the rooms' },
+    parking: 'Free outdoor parking',
+    roomTypes: [
+      { id: 'classic', name: 'Classic Room', view: 'Garden', size: 30, guests: 2, bed: 'Twin', rate: 140, breakfast: true, open: true, features: ['Balcony'] },
+      { id: 'sea-view', name: 'Sea View Room', view: 'Sea', size: 30, guests: 2, bed: 'King or twin', rate: 170, breakfast: true, open: true, features: ['Balcony', 'Sea view'] },
+      { id: 'family', name: 'Family Room', view: 'Garden', size: 48, guests: 4, bed: 'King + two singles', rate: 240, breakfast: true, open: true, features: ['Two rooms'] },
+      { id: 'suite', name: 'Suite', view: 'Sea', size: 66, guests: 4, bed: 'King + sofa bed', rate: 330, breakfast: true, open: true, features: ['Living room', 'Two bathrooms'] }
+    ],
+    facilities: [
+      { name: 'Beach', hours: '07:00–18:00', note: 'Sun beds included for guests' },
+      { name: 'Two pools', hours: '08:00–18:00', note: 'One with a shallow children area' },
+      { name: 'Gym', hours: '07:00–21:00', note: 'Basic equipment' },
+      { name: 'Spa', hours: '10:00–20:00', note: 'Treatments are paid separately' },
+      { name: 'Kids club', hours: '09:00–17:00', note: 'Ages 5 to 11' },
+      { name: 'Shuttle to Sahl Hasheesh', hours: 'Daily at 10:00 and 16:00', note: 'Book one day ahead at reception' }
+    ],
+    restaurants: [
+      { name: 'Coral', kind: 'Main restaurant, buffet', hours: ['Breakfast 07:00–10:00', 'Lunch 13:00–15:00', 'Dinner 19:00–22:00'], note: 'Included for half-board and all-inclusive' },
+      { name: 'Beach grill', kind: 'Grill and salads', hours: ['12:00–16:00'], note: 'Lunch only' },
+      { name: 'Pool bar', kind: 'Drinks', hours: ['10:00–23:00'], note: 'Snacks in the afternoon' }
+    ],
+    roomNumbers: ['105', '112', '118', '203', '207', '214', '301', '309'],
+    staff: [
+      { name: 'Amira Saleh', role: 'Housekeeping supervisor', dept: 'HOUSEKEEPING', email: 'amira.saleh@makadi.example', active: true },
+      { name: 'Hassan Ali', role: 'Maintenance technician', dept: 'MAINTENANCE', email: 'hassan.ali@makadi.example', active: true },
+      { name: 'Rami Naguib', role: 'Food and beverage lead', dept: 'FOOD_BEVERAGE', email: 'rami.naguib@makadi.example', active: true }
+    ],
+    usage: { messages: 940, bot: 764, tasksCreated: 142, tasksDone: 131, daily: [62, 71, 58, 76, 84, 67, 79, 88, 73, 64, 81, 92, 77, 96] },
+    reviews: [
+      { rating: 4, text: 'Good value. The chat answered the beach and pool questions without going to reception.', guest: 'Leila M.', room: '207', category: 'Service', daysAgo: 2 },
+      { rating: 3, text: 'The spa is not included, which was not obvious before asking.', guest: 'Ibrahim T.', room: '214', category: 'Facilities', daysAgo: 7 }
+    ]
+  },
+  {
+    id: 'seagate',
+    name: 'Seagate Resort Alexandria',
+    city: 'Alexandria',
+    plan: 'Free',
+    planPrice: 0,
+    trialEnds: '9 January 2027',
+    address: 'Corniche road, Alexandria, Egypt',
+    stay: { guest: 'Nada Farouk', room: '318', floor: '3', from: '27 Dec', to: '29 Dec', nights: 2 },
+    checkin: '14:00', checkout: '12:00',
+    lateCheckout: '13:00 when the room is free',
+    wifi: { ssid: 'Seagate-Guest', password: 'Seagate-Lobby', note: 'Free in the lobby; paid in the rooms' },
+    parking: 'Street parking in front of the hotel',
+    roomTypes: [
+      { id: 'std-city', name: 'Standard City View', view: 'City', size: 26, guests: 2, bed: 'Double', rate: 95, breakfast: true, open: true, features: ['Work desk'] },
+      { id: 'std-sea', name: 'Standard Sea View', view: 'Sea', size: 26, guests: 2, bed: 'Double', rate: 120, breakfast: true, open: true, features: ['Sea-facing window'] },
+      { id: 'family', name: 'Family Room', view: 'City', size: 40, guests: 4, bed: 'Double + two singles', rate: 165, breakfast: true, open: true, features: ['Two rooms'] },
+      { id: 'exec-suite', name: 'Executive Suite', view: 'Sea', size: 52, guests: 3, bed: 'King', rate: 220, breakfast: true, open: true, features: ['Living room', 'Corner windows'] }
+    ],
+    facilities: [
+      { name: 'Rooftop pool', hours: '09:00–18:00', note: 'Seasonal, closed in January' },
+      { name: 'Gym', hours: '07:00–22:00', note: 'Small fitness room on the first floor' },
+      { name: 'Beach access', hours: '08:00–18:00', note: 'Across the corniche, entrance included' },
+      { name: 'Business corner', hours: '24 hours', note: 'Two computers and a printer' }
+    ],
+    restaurants: [
+      { name: 'Azure', kind: 'Main restaurant, buffet', hours: ['Breakfast 07:00–10:30', 'Lunch 13:00–15:00', 'Dinner 19:00–22:00'], note: 'Breakfast included in all rates' },
+      { name: 'Rooftop bar', kind: 'Bar and light food', hours: ['17:00–23:00'], note: 'Sea view, open in summer' }
+    ],
+    roomNumbers: ['305', '312', '318', '322', '401', '408', '502', '510'],
+    staff: [
+      { name: 'Mostafa Adel', role: 'Housekeeping supervisor', dept: 'HOUSEKEEPING', email: 'mostafa.adel@seagate.example', active: true },
+      { name: 'Salma Hany', role: 'Front desk agent', dept: 'OTHER', email: 'salma.hany@seagate.example', active: true },
+      { name: 'Ayman Fikry', role: 'Maintenance technician', dept: 'MAINTENANCE', email: 'ayman.fikry@seagate.example', active: true }
+    ],
+    usage: { messages: 410, bot: 287, tasksCreated: 61, tasksDone: 52, daily: [28, 31, 24, 33, 36, 29, 34, 38, 31, 27, 35, 40, 33, 41] },
+    reviews: [
+      { rating: 4, text: 'For the price the room was fine and the chat answered the wifi question quickly.', guest: 'Nada F.', room: '318', category: 'Service', daysAgo: 1 },
+      { rating: 3, text: 'The rooftop pool was closed in December, which the chat did tell me when I asked.', guest: 'Hany M.', room: '401', category: 'Facilities', daysAgo: 5 }
+    ]
+  }
+];
+
+var DEPARTMENTS = [
+  { key: 'HOUSEKEEPING', label: 'Housekeeping' },
+  { key: 'MAINTENANCE', label: 'Maintenance' },
+  { key: 'FOOD_BEVERAGE', label: 'Food & beverage' },
+  { key: 'LOST_AND_FOUND', label: 'Lost & found' },
+  { key: 'OTHER', label: 'Front desk' }
+];
+
+var PLAN_META = {
+  Pro: { label: 'Pro', price: 149, tone: 'pro' },
+  Basic: { label: 'Basic', price: 79, tone: 'basic' },
+  Free: { label: 'Free', price: 0, tone: 'trial' }
+};
+/* ---------- icons ---------- */
+var I = {
+  home: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8.5 10 3l6.5 5.5V16a1 1 0 0 1-1 1h-3.5v-4h-4v4H4.5a1 1 0 0 1-1-1V8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  tasks: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.4"/><path d="m6.8 10 2.2 2.2 4.2-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  star: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 3 2.1 4.3 4.7.7-3.4 3.3.8 4.7L10 13.8 5.8 16l.8-4.7L3.2 8l4.7-.7L10 3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+  staff: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8" cy="7" r="2.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 16c.5-2.8 2.5-4.4 5-4.4s4.5 1.6 5 4.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M14 6.2a2.2 2.2 0 0 1 0 4.2M15.5 16c-.2-1.5-.7-2.7-1.6-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  rooms: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 16V8.5L10 4l6.5 4.5V16" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7.5 16v-4h5v4" stroke="currentColor" stroke-width="1.4"/></svg>',
+  chart: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 16V9M10 16V4M16.5 16v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  hotels: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="13" height="12" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M6.5 7.5h2M11.5 7.5h2M6.5 10.5h2M11.5 10.5h2M8 16v-3h4v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  settings: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.4"/><path d="M10 3.2v1.6M10 15.2v1.6M3.2 10h1.6M15.2 10h1.6M5.2 5.2l1.1 1.1M13.7 13.7l1.1 1.1M14.8 5.2l-1.1 1.1M6.3 13.7l-1.1 1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  qr: '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="12" y="3" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="12" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M12 12h2v2h-2zM16 12h1M12 16h2v1M16 15v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  send: '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  arrow: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  out: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3H3.5v10H6M10 5.5 12.5 8 10 10.5M12 8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info: '<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.3"/><path d="M10 9v5M10 6.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  starSolid: function (on) {
+    return '<svg width="15" height="15" viewBox="0 0 20 20" fill="' + (on ? 'currentColor' : 'none') + '" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7L10 2.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  }
+};
+
+/* ---------- state ---------- */
+var KEY = 'rixora.demo.v2';
+
+function nowTs() { return Date.now(); }
+function uid(prefix) { return prefix + '-' + Math.random().toString(36).slice(2, 8); }
+function newToken() {
+  var s = '';
+  for (var i = 0; i < 16; i++) s += '0123456789abcdef'[Math.floor(Math.random() * 16)];
+  return s;
+}
+
+function seedTasks() {
+  var t = [];
+  function add(hotelId, type, title, summary, room, guest, status, minsAgo, extra) {
+    var o = {
+      id: uid('T'), hotelId: hotelId, type: type, title: title, summary: summary,
+      room: room, guest: guest, status: status, priority: (extra && extra.priority) || 'NORMAL',
+      createdAt: nowTs() - minsAgo * 60000, claimedBy: null, claimedAt: null,
+      completedBy: null, completedAt: null
+    };
+    if (status === 'IN_PROGRESS') { o.claimedBy = extra.claimedBy; o.claimedAt = nowTs() - (extra.claimedMins || 5) * 60000; }
+    if (status === 'DONE') { o.claimedBy = extra.claimedBy; o.completedBy = extra.claimedBy; o.completedAt = nowTs() - (extra.doneMins || 10) * 60000; o.claimedAt = nowTs() - ((extra.doneMins || 10) + 6) * 60000; }
+    t.push(o);
+  }
+  add('montaza', 'HOUSEKEEPING', 'Extra towels and a bath mat', 'Two bath towels and one bath mat, room 511.', '511', 'Hana Youssef', 'OPEN', 6);
+  add('montaza', 'MAINTENANCE', 'Air conditioning not cooling', 'Guest says the AC runs but the room stays warm. Check the filter and the thermostat.', '506', 'Tarek Abdelrahman', 'OPEN', 19, { priority: 'URGENT' });
+  add('montaza', 'FOOD_BEVERAGE', 'Club sandwich and mint tea', 'One club sandwich, no fries, and one mint tea. Deliver to the room.', '420', 'Elena Petrova', 'IN_PROGRESS', 24, { claimedBy: 'Karim Adel', claimedMins: 12 });
+  add('montaza', 'HOUSEKEEPING', 'Room cleaned after checkout', 'Room 402 cleaned and checked before the next arrival.', '402', 'Departure 402', 'DONE', 96, { claimedBy: 'Nour Hassan', doneMins: 62 });
+  add('alamein', 'HOUSEKEEPING', 'Extra pillows', 'Two extra pillows, softer if possible.', '2214', 'Omar Haddad', 'OPEN', 14);
+  add('alamein', 'FOOD_BEVERAGE', 'Two bottles of water', 'Still water, two bottles, to the room.', '2305', 'Mariam Saad', 'IN_PROGRESS', 33, { claimedBy: 'Dina Kamal', claimedMins: 9 });
+  add('sharm', 'LOST_AND_FOUND', 'Left a charger at the pool', 'Guest thinks a white charger was left at the adults pool bar around noon.', '1128', 'Daniel Weber', 'OPEN', 27);
+  add('sharm', 'HOUSEKEEPING', 'Beach towels for two', 'Two beach towels to the room before 16:00.', '1210', 'Peter Lindqvist', 'OPEN', 8);
+  add('makadi', 'MAINTENANCE', 'Shower drain slow', 'Water pools in the shower tray. Needs the drain cleared.', '207', 'Leila Mansour', 'OPEN', 41, { priority: 'URGENT' });
+  add('seagate', 'OTHER', 'Late checkout request', 'Guest asks if checkout can move from 12:00 to 13:00.', '318', 'Nada Farouk', 'OPEN', 12);
+  return t;
+}
+
+function seed() {
+  var s = {
+    v: 2, session: null, hotel: 'montaza', adminPage: 'home', staffFilter: 'ALL', priorityFilter: 'ALL',
+    messages: {}, tasks: seedTasks(), feedback: [], rates: {}, extraRooms: {},
+    staff: {}, passes: {}, counters: {}, activity: [], platform: { selfSignup: true, trialDays: 14, pinQr: true }
+  };
+  HOTELS.forEach(function (h) {
+    s.messages[h.id] = [{
+      role: 'bot',
+      text: 'Good evening, ' + h.stay.guest.split(' ')[0] + '. I am the concierge for ' + h.name + '. Ask me about your room, the rates, the restaurants or the facilities, or tell me what you need and I will send it to the right team.',
+      src: 'Hotel records · ' + h.city,
+      ts: nowTs() - 3 * 60000
+    }];
+    s.staff[h.id] = h.staff.map(function (x) { return Object.assign({}, x); });
+    s.passes[h.id] = {};
+    h.roomNumbers.forEach(function (no) { s.passes[h.id][no] = newToken(); });
+    s.counters[h.id] = { messagesIn: 0, botReplies: 0, tasksCreated: 0, tasksDone: 0 };
+    s.rates[h.id] = {};
+    s.extraRooms[h.id] = [];
+    h.reviews.forEach(function (r) {
+      s.feedback.push({
+        id: uid('F'), hotelId: h.id, rating: r.rating, text: r.text, guest: r.guest,
+        room: r.room, category: r.category, createdAt: nowTs() - r.daysAgo * 86400000, source: 'Guest portal'
+      });
+    });
+  });
+  s.activity = [
+    { ts: nowTs() - 6 * 60000, text: 'Housekeeping request created for room 511 · Montaza' },
+    { ts: nowTs() - 24 * 60000, text: 'Karim Adel took a food and beverage request · Montaza' },
+    { ts: nowTs() - 3 * 3600000, text: 'Guest rating 5 received for Rixos Sharm El Sheikh' }
+  ];
+  return s;
+}
+
+var S = (function () {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.v === 2) return parsed;
+    }
+  } catch (e) {}
+  return seed();
+})();
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+/* ---------- accessors ---------- */
+function hotel(id) {
+  for (var i = 0; i < HOTELS.length; i++) if (HOTELS[i].id === id) return HOTELS[i];
+  return HOTELS[0];
+}
+function curHotel() { return hotel(S.hotel); }
+function roomTypesOf(h) {
+  var over = S.rates[h.id] || {};
+  var closed = (S.closed && S.closed[h.id]) || {};
+  var list = h.roomTypes.map(function (rt) {
+    var copy = Object.assign({}, rt);
+    if (over[rt.id] != null) copy.rate = over[rt.id];
+    if (closed[rt.id]) copy.open = false;
+    return copy;
+  });
+  return list.concat((S.extraRooms[h.id] || []).map(function (rt) { return Object.assign({}, rt, { added: true }); }));
+}
+function staffOf(h) { return S.staff[h.id] || []; }
+function tasksOf(h) { return S.tasks.filter(function (t) { return t.hotelId === h.id; }); }
+function feedbackOf(h) { return S.feedback.filter(function (f) { return f.hotelId === h.id; }); }
+function countersOf(h) { return S.counters[h.id] || { messagesIn: 0, botReplies: 0, tasksCreated: 0, tasksDone: 0 }; }
+function avgRating(h) {
+  var list = feedbackOf(h);
+  if (!list.length) return 0;
+  return list.reduce(function (a, b) { return a + b.rating; }, 0) / list.length;
+}
+function session() { return S.session; }
+function signedInStaff() {
+  var s = S.session;
+  if (!s || s.role !== 'staff') return null;
+  var list = staffOf(curHotel());
+  for (var i = 0; i < list.length; i++) if (list[i].email === s.email) return list[i];
+  return list[0] || null;
+}
+
+/* ---------- helpers ---------- */
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+function pct(n) { return Math.round(n * 100) + '%'; }
+function ago(ts) {
+  var s = Math.max(0, Math.round((nowTs() - ts) / 1000));
+  if (s < 45) return 'just now';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago';
+  var d = Math.round(s / 86400);
+  return d === 1 ? 'yesterday' : d + ' days ago';
+}
+function clock(ts) {
+  var d = new Date(ts);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function todayLabel() {
+  var d = new Date();
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+function dayLabel(daysAgo) {
+  var d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return d.getDate() + ' ' + months[d.getMonth()];
+}
+function deptLabel(key) {
+  for (var i = 0; i < DEPARTMENTS.length; i++) if (DEPARTMENTS[i].key === key) return DEPARTMENTS[i].label;
+  return 'Front desk';
+}
+function statusPill(status) {
+  if (status === 'OPEN') return '<span class="pill open">Open</span>';
+  if (status === 'IN_PROGRESS') return '<span class="pill prog">In progress</span>';
+  if (status === 'DONE') return '<span class="pill done">Done</span>';
+  return '<span class="pill muted">' + esc(status) + '</span>';
+}
+function starsRow(n) {
+  var out = '<span class="row" style="gap:2px;color:#9a8060">';
+  for (var i = 1; i <= 5; i++) out += I.starSolid(i <= Math.round(n));
+  return out + '</span>';
+}
+function planPill(plan) {
+  var meta = PLAN_META[plan] || PLAN_META.Basic;
+  return '<span class="pill ' + meta.tone + '">' + esc(plan) + '</span>';
+}
+function logActivity(text) {
+  S.activity.unshift({ ts: nowTs(), text: text });
+  S.activity = S.activity.slice(0, 40);
+}
+var toastTimer = null;
+function toast(msg) {
+  var el = document.getElementById('toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.style.display = 'none'; }, 2600);
+}
+function passPayload(h, room) {
+  return 'https://marihanemad56.github.io/rixora-demo/#/guest?pass=' + ((S.passes[h.id] || {})[room] || 'unissued');
+}
+/* ============================================================
+   Concierge engine
+   Every answer below is built from the hotel record that is on
+   screen: room types, rates, restaurants, facilities, policies.
+   Nothing is generated freehand, so the concierge cannot quote a
+   rate or a facility that is not in the data.
+   ============================================================ */
+
+function norm(t) {
+  return ' ' + String(t).toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[^a-z0-9$%:]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() + ' ';
+}
+function has(n, re) { return re.test(n); }
+function isQuestion(n) {
+  return has(n, /\b(what|when|where|which|how|who|is there|are there|do you|does|can you tell|tell me|whats|any)\b/);
+}
+function anyWord(n, words) {
+  for (var i = 0; i < words.length; i++) if (n.indexOf(' ' + words[i]) !== -1) return true;
+  return false;
+}
+function roomLine(rt) {
+  var bits = [money(rt.rate), rt.size + ' m²', rt.guests + (rt.guests > 1 ? ' guests' : ' guest')];
+  bits.push(rt.breakfast ? 'breakfast included' : 'room only');
+  return { k: rt.name, v: bits.join(' · ') };
+}
+function listLines(arr) {
+  return arr.map(function (x) { return { k: x.name, v: x.hours + (x.note ? ' · ' + x.note : '') }; });
+}
+
+function createTask(h, type, title, summary, priority) {
+  var t = {
+    id: uid('T'), hotelId: h.id, type: type, title: title, summary: summary,
+    room: h.stay.room, guest: h.stay.guest, status: 'OPEN', priority: priority || 'NORMAL',
+    createdAt: nowTs(), claimedBy: null, claimedAt: null, completedBy: null, completedAt: null
+  };
+  S.tasks.unshift(t);
+  S.counters[h.id].tasksCreated++;
+  logActivity(deptLabel(type) + ' request created for room ' + h.stay.room + ' · ' + h.city);
+  return t;
+}
+
+function refOf(task) { return '#' + task.id.split('-')[1].toUpperCase(); }
+
+function makeTaskReply(h, type, title, summary, priority) {
+  var t = createTask(h, type, title, summary, priority);
+  save();
+  return {
+    text: 'I have passed that to ' + deptLabel(type).toLowerCase() + ' for room ' + h.stay.room + '. The request is ' + refOf(t) + ' on their list, and it will show as in progress here as soon as someone takes it.',
+    src: 'Task created · ' + deptLabel(type) + ' · ' + refOf(t)
+  };
+}
+
+function conciergeReply(h, raw) {
+  var n = norm(raw);
+  var rt = roomTypesOf(h).filter(function (r) { return r.open; });
+
+  /* non-latin input */
+  if (/[\u0600-\u06FF\u0400-\u04FF\u4e00-\u9fff]/.test(raw)) {
+    return { text: 'This demo answers in English only. The full Rixora portal replies in the guest\u2019s own language, Arabic included.', src: 'Demo note' };
+  }
+
+  /* greetings and small talk */
+  if (has(n, /^(hi|hey|hello|good morning|good evening|good afternoon|salam|marhaba|hola)\b/) || has(n, /^(hi|hey|hello) /)) {
+    return {
+      text: 'Good evening. I can tell you about the rooms and rates, the restaurants, the facilities and the hotel policies at ' + h.name + ', or I can send a request to the team for you.',
+      src: 'Front desk greeting'
+    };
+  }
+  if (anyWord(n, ['thanks', 'thank', 'shukran'])) {
+    return { text: 'You are welcome. If anything else comes up, I am here all night.', src: 'Front desk greeting' };
+  }
+  if (has(n, /\b(who are you|what are you|what can you do|help me|what do you know)\b/)) {
+    return {
+      text: 'I answer from ' + h.name + '\u2019s own records: the room types and tonight\u2019s rates, the restaurants and their hours, the facilities, the check-in and check-out rules, and your stay. If I do not have something, I say so and offer to pass it to the front desk.',
+      src: 'Hotel records · ' + h.city
+    };
+  }
+
+  /* feedback */
+  if (has(n, /\b(feedback|review|rate my stay|rating|complain|complaint|suggest)\b/)) {
+    return {
+      text: 'You can rate your stay from the card on the left. Your rating and comment go straight to the hotel dashboard, and the team reads them every morning.',
+      src: 'Guest feedback',
+      openFeedback: true
+    };
+  }
+
+  /* guest's own requests */
+  if (has(n, /\b(my request|my requests|did i ask|what did i ask|status of my|has anyone come|my towels|my order|my food|my messages)\b/)) {
+    var mine = tasksOf(h).filter(function (t) { return t.room === h.stay.room; }).slice(0, 4);
+    if (!mine.length) {
+      return { text: 'You have not sent any requests yet. Tell me what you need and I will pass it to the right team.', src: 'Stay record · room ' + h.stay.room };
+    }
+    var lines = mine.map(function (t) {
+      var st = t.status === 'DONE' ? 'done' : t.status === 'IN_PROGRESS' ? 'in progress with ' + (t.claimedBy || 'the team') : 'with ' + deptLabel(t.type).toLowerCase();
+      return { k: t.title, v: st + (t.status === 'DONE' ? '' : ' · ' + ago(t.createdAt)) };
+    });
+    return { text: 'Here is what you have asked for so far, room ' + h.stay.room + ':', lines: lines, src: 'Stay record · room ' + h.stay.room };
+  }
+
+  /* stay details */
+  if (has(n, /\b(what room|which room|room am i|what is my room|my stay|how many nights|my booking|when is my stay)\b/)) {
+    return {
+      text: 'You are in room ' + h.stay.room + ', floor ' + h.stay.floor + ', from ' + h.stay.from + ' to ' + h.stay.to + ' (' + h.stay.nights + ' nights).',
+      lines: [
+        { k: 'Check-in', v: h.checkin },
+        { k: 'Check-out', v: h.checkout },
+        { k: 'Late checkout', v: h.lateCheckout }
+      ],
+      src: 'Stay record · ' + h.stay.guest
+    };
+  }
+
+  /* check-in / check-out */
+  if (has(n, /\b(check in|checkin|check out|checkout|late checkout|arrive|arrival|leave the room)\b/)) {
+    var l = [{ k: 'Check-in from', v: h.checkin }, { k: 'Check-out by', v: h.checkout }, { k: 'Late checkout', v: h.lateCheckout }];
+    return { text: 'These are the times on record for ' + h.name + ':', lines: l, src: 'Front desk policies' };
+  }
+
+  /* wifi */
+  if (has(n, /\b(wifi|wi fi|internet|password|network)\b/)) {
+    return {
+      text: 'The network is ' + h.wifi.ssid + '. ' + h.wifi.note + '.',
+      lines: [{ k: 'Network', v: h.wifi.ssid }, { k: 'Password', v: h.wifi.password }],
+      src: 'Facilities · wifi'
+    };
+  }
+
+  /* parking */
+  if (has(n, /\b(park|parking|valet|car)\b/)) {
+    return { text: h.parking + '.', src: 'Facilities · parking' };
+  }
+
+  /* location */
+  if (has(n, /\b(where is|address|located|location|how far|airport|taxi|transfer|directions)\b/)) {
+    var fac = h.facilities.filter(function (f) { return /shuttle|transfer|airport/i.test(f.name); });
+    var lines2 = [{ k: 'Address', v: h.address }];
+    if (fac.length) lines2.push({ k: fac[0].name, v: fac[0].hours + ' · ' + fac[0].note });
+    return {
+      text: h.name + ' is at ' + h.address + '.' + (fac.length ? ' The hotel runs a shuttle, and I have its hours below.' : ' I do not have an airport transfer on record for this hotel; the front desk can arrange one for you.'),
+      lines: lines2,
+      src: 'Hotel record · location'
+    };
+  }
+
+  /* breakfast served in the room */
+  if (has(n, /\bbreakfast\b/) && has(n, /\b(room|bed|deliver|bring|send)\b/) && !has(n, /\b(what time|when|hours|included|serve|start)\b/)) {
+    return makeTaskReply(h, 'FOOD_BEVERAGE', 'Breakfast in the room', 'Guest asked for breakfast in room ' + h.stay.room + ': ' + raw.trim().slice(0, 100));
+  }
+
+  /* room service */
+  if (has(n, /\broom service\b/)) {
+    var rsFac = h.facilities.filter(function (f) { return /room service/i.test(f.name); })[0];
+    var ordering = has(n, /\b(order|want|need|send|bring|coffee|tea|water|food|sandwich|burger|juice|beer|wine|dinner|lunch)\b/);
+    if (!ordering) {
+      return {
+        text: rsFac ? 'Room service at ' + h.name + ' runs ' + rsFac.hours + '. ' + rsFac.note + '.' : 'I do not have room service on record for ' + h.name + '.',
+        src: 'Facilities · room service'
+      };
+    }
+    return makeTaskReply(h, 'FOOD_BEVERAGE', 'Room service order', 'Guest ordered: ' + raw.trim().slice(0, 120));
+  }
+
+  /* ---- requests that become staff tasks ---- */
+  var wantsAction = has(n, /\b(send|bring|need|want|please|can i get|can i have|could i get|order|request|deliver|fix|repair|help with|come and|come to)\b/);
+  var actionCue = has(n, /\b(send|bring|need|want|please|can i get|can i have|could i get|order|deliver|extra|more|request|fix|repair|help)\b/);
+  function taskReply(type, title, summary, priority) { return makeTaskReply(h, type, title, summary, priority); }
+  if (actionCue && has(n, /\b(towel|towels)\b/)) return taskReply('HOUSEKEEPING', 'Extra towels', 'Guest asked for extra towels in room ' + h.stay.room + '.');
+  if (actionCue && has(n, /\b(pillow|pillows)\b/)) return taskReply('HOUSEKEEPING', 'Extra pillows', 'Guest asked for extra pillows in room ' + h.stay.room + '.');
+  if (actionCue && has(n, /\b(blanket|duvet)\b/)) return taskReply('HOUSEKEEPING', 'Extra blanket', 'Guest asked for an extra blanket in room ' + h.stay.room + '.');
+  if (actionCue && has(n, /\b(clean|cleaning|housekeep|tidy|vacuum)\b/)) return taskReply('HOUSEKEEPING', 'Room cleaning', 'Guest asked for the room to be cleaned, room ' + h.stay.room + '.');
+  if (actionCue && has(n, /\b(toiletr|shampoo|soap|amenit|hairdryer|hair dryer|iron|slippers)\b/)) return taskReply('HOUSEKEEPING', 'Toiletries and room items', 'Guest asked for extra room items: ' + raw.trim().slice(0, 90));
+  if (has(n, /\b(air con|aircon|a c|ac|cooling|heating|warm|hot water|leak|broken|not working|flicker|light|bulb|tv|television|shower|drain|toilet|door|safe|remote)\b/)) {
+    return taskReply('MAINTENANCE', 'Maintenance in room ' + h.stay.room, raw.trim().slice(0, 140), 'HIGH');
+  }
+  if (has(n, /\b(lost|left|forgot|missing)\b/)) return taskReply('LOST_AND_FOUND', 'Lost item', raw.trim().slice(0, 140));
+  if (has(n, /\b(room service|order|food|sandwich|burger|coffee|tea|water|juice|beer|wine|dinner in|breakfast in|lunch in|drink)\b/) && (wantsAction || has(n, /\b(room service|order)\b/))) {
+    return taskReply('FOOD_BEVERAGE', 'Room service order', 'Guest ordered: ' + raw.trim().slice(0, 120));
+  }
+  if (wantsAction && has(n, /\b(help|assist|come)\b/)) {
+    return taskReply('OTHER', 'Guest needs help', raw.trim().slice(0, 140), 'HIGH');
+  }
+
+  /* restaurants */
+  var namedRest = null;
+  var diningCtx = has(n, /\b(restaurant|dinner|lunch|eat|dining|bar|drink|menu|food|breakfast|order|table|reservation|open|close|hours)\b/);
+  h.restaurants.forEach(function (r) {
+    var full = r.name.toLowerCase();
+    var first = full.split(' ')[0];
+    if (n.indexOf(' ' + full + ' ') !== -1 || (diningCtx && n.indexOf(' ' + first + ' ') !== -1)) namedRest = r;
+  });
+  if (namedRest) {
+    return {
+      text: namedRest.name + ' is the ' + namedRest.kind.toLowerCase() + ' at ' + h.name + '.',
+      lines: namedRest.hours.map(function (x) { var p = x.split(' '); return { k: p[0], v: p.slice(1).join(' ') }; }).concat([{ k: 'Note', v: namedRest.note }]),
+      src: 'Dining · ' + namedRest.name
+    };
+  }
+  if (has(n, /\b(breakfast|brunch)\b/) && !has(n, /\b(room|order|bring|send|in bed)\b/)) {
+    var bf = [];
+    h.restaurants.forEach(function (r) {
+      r.hours.forEach(function (x) {
+        if (/breakfast/i.test(x)) bf.push({ k: r.name, v: x + ' · ' + r.kind.split(',')[0] });
+      });
+    });
+    if (!bf.length) return { text: 'I do not have a breakfast service on record for ' + h.name + '.', src: 'Dining · breakfast' };
+    var allIn = roomTypesOf(h).filter(function (x) { return x.open; }).every(function (x) { return x.breakfast; });
+    var inc = has(n, /\b(included|in the rate|free|extra|charge)\b/) ? (allIn ? ' Breakfast is included in every room rate here. ' : ' Breakfast is not included in every rate here. ') : '';
+    return { text: inc + 'Breakfast at ' + h.name + ':', lines: bf, src: 'Dining · breakfast hours' };
+  }
+  if (has(n, /\b(restaurants?|dinner|lunch|eat|dining|buffet|menus?|bars?|food|drinks?)\b/) && !has(n, /\b(send|bring|order|need|want|room service)\b/)) {
+    var rl = [];
+    h.restaurants.forEach(function (r) { rl.push({ k: r.name, v: r.kind + ' · ' + r.hours[0].replace(/^[A-Za-z]+ /, '') }); });
+    return {
+      text: 'There are ' + h.restaurants.length + ' places to eat and drink at ' + h.name + '. Ask me about any of them and I will give the full hours.',
+      lines: rl,
+      src: 'Dining · ' + h.restaurants.length + ' venues'
+    };
+  }
+
+  /* facilities */
+  var facKeys = [
+    { re: /\b(pool|swim)\b/, match: /pool/i },
+    { re: /\b(gym|fitness|workout|weights)\b/, match: /gym/i },
+    { re: /\b(spa|massage|sauna|hammam|treatment)\b/, match: /spa/i },
+    { re: /\b(beach|sea|snorkel|reef)\b/, match: /beach|reef/i },
+    { re: /\b(kids|children|child|club)\b/, match: /kids/i },
+    { re: /\b(tennis|squash|sport)\b/, match: /tennis|squash/i },
+    { re: /\b(room service)\b/, match: /room service/i }
+  ];
+  var rateAsk = has(n, /\b(how much|price|prices|rate|rates|cost|expensive|cheap|budget)\b|\$/);
+  var roomTypeMention = false;
+  rt.forEach(function (r) {
+    var words = r.name.toLowerCase().split(' ');
+    if (words.filter(function (w) { return w.length >= 3 && n.indexOf(' ' + w) !== -1; }).length >= 2) roomTypeMention = true;
+  });
+  var talksRooms = has(n, /\b(room|rooms|suite|suites)\b/) || roomTypeMention;
+  for (var i = 0; i < facKeys.length && !talksRooms; i++) {
+    if (has(n, facKeys[i].re)) {
+      var found = h.facilities.filter(function (f) { return facKeys[i].match.test(f.name); });
+      if (found.length) {
+        var priceNote = rateAsk ? ' I do not have prices for this on record; the front desk can confirm.' : '';
+        return {
+          text: (found.length === 1 ? found[0].name + ' at ' + h.name + ':' : 'On record for ' + h.name + ':') + priceNote,
+          lines: listLines(found),
+          src: 'Facilities · ' + found.map(function (f) { return f.name; }).join(', ')
+        };
+      }
+    }
+  }
+  if (has(n, /\b(facilit|amenit|services|what is there|whats there|what do you have|offer)\b/)) {
+    return {
+      text: 'These are the facilities on record at ' + h.name + ':',
+      lines: listLines(h.facilities),
+      src: 'Facilities · ' + h.facilities.length + ' on record'
+    };
+  }
+
+  /* named room type detail */
+  var namedRoom = null;
+  rt.forEach(function (r) {
+    var words = r.name.toLowerCase().split(' ');
+    var hits = words.filter(function (w) { return w.length >= 3 && n.indexOf(' ' + w) !== -1; }).length;
+    var fullName = n.indexOf(' ' + r.name.toLowerCase() + ' ') !== -1;
+    if ((hits >= 3 || fullName) && (!namedRoom || hits > namedRoom.hits)) namedRoom = { rt: r, hits: hits };
+  });
+  if (namedRoom) {
+    var r0 = namedRoom.rt;
+    return {
+      text: r0.name + ' at ' + h.name + ':',
+      lines: [
+        { k: 'Rate tonight', v: money(r0.rate) + (r0.breakfast ? ', breakfast included' : ', room only') },
+        { k: 'Size', v: r0.size + ' m²' },
+        { k: 'Sleeps', v: r0.guests + ' · ' + r0.bed },
+        { k: 'View', v: r0.view },
+        { k: 'In the room', v: r0.features.join(', ') }
+      ],
+      src: 'Room rates · ' + r0.name
+    };
+  }
+
+  /* rooms and rates */
+  var wantsRooms = has(n, /\b(room|rooms|suite|rate|rates|price|prices|cost|stay|night|book|booking|available|availability)\b/);
+  var wantsMoney = has(n, /\b(how much|price|rate|cost|expensive|cheap|budget|afford)\b|\$/);
+  if (wantsRooms || wantsMoney) {
+    var list = rt.slice();
+    var label = 'Tonight\u2019s rates at ' + h.name;
+
+    if (has(n, /\b(sea|ocean)\b/)) list = list.filter(function (r) { return /sea/i.test(r.view); });
+    if (has(n, /\b(garden)\b/)) list = list.filter(function (r) { return /garden/i.test(r.view); });
+    if (has(n, /\b(pool|swim)\b/)) list = list.filter(function (r) { return /pool/i.test(r.view); });
+    if (has(n, /\b(suite|suites)\b/)) list = list.filter(function (r) { return /suite/i.test(r.name); });
+    if (has(n, /\b(family|kids|children)\b/)) list = list.filter(function (r) { return /family|suite/i.test(r.name) || r.guests >= 4; });
+    var capMatch = n.match(/\b(?:for|we are|party of)\s*(\d)/);
+    if (capMatch) list = list.filter(function (r) { return r.guests >= parseInt(capMatch[1], 10); });
+
+    if (!list.length) {
+      return {
+        text: 'Nothing on the rate sheet at ' + h.name + ' matches that tonight. The room types on record are ' + rt.map(function (r) { return r.name; }).join(', ') + '.',
+        src: 'Room rates · ' + rt.length + ' room types'
+      };
+    }
+    if (has(n, /\b(cheap|cheapest|lowest|least expensive|budget|afford)\b/)) {
+      list.sort(function (a, b) { return a.rate - b.rate; });
+      label = 'The lowest rate tonight at ' + h.name;
+      list = list.slice(0, 2);
+    } else if (has(n, /\b(most expensive|expensive|best|top|premium|luxury|luxurious|nicest)\b/)) {
+      list.sort(function (a, b) { return b.rate - a.rate; });
+      label = 'The highest rate tonight at ' + h.name;
+      list = list.slice(0, 2);
+    } else {
+      list.sort(function (a, b) { return a.rate - b.rate; });
+    }
+    var lines3 = list.map(roomLine);
+    var extra = '';
+    if (has(n, /\b(breakfast|included)\b/)) {
+      var withBf = rt.filter(function (r) { return r.breakfast; }).length;
+      extra = withBf === rt.length ? ' Breakfast is included in every rate here.' : ' Breakfast is included in ' + withBf + ' of the ' + rt.length + ' room types.';
+    }
+    return {
+      text: label + ':' + extra,
+      lines: lines3,
+      src: 'Room rates · ' + list.length + ' of ' + rt.length + ' room types'
+    };
+  }
+
+  /* hotel rating */
+  if (has(n, /\b(rating|reviews|how good|score|stars)\b/)) {
+    var f = feedbackOf(h);
+    return {
+      text: 'Guests rate ' + h.name + ' ' + avgRating(h).toFixed(1) + ' out of 5, from ' + f.length + ' reviews collected through the guest portal.',
+      src: 'Guest feedback · ' + f.length + ' reviews'
+    };
+  }
+
+  /* ---- honest fallback ---- */
+  return {
+    text: 'I do not have that in ' + h.name + '\u2019s records, so I will not guess at it. I can send your question to the front desk and they will come back to you.',
+    src: 'Not in the hotel record',
+    offerFrontDesk: raw.trim()
+  };
+}
+/* ============================================================
+   Views — Rixora Signature shell
+   ============================================================ */
+var UI = { modal: null, loginRole: 'staff', loginHotel: 'montaza', draft: '' };
+
+var NAV = {
+  admin: [
+    { id: 'home', label: 'Home', icon: 'home' },
+    { id: 'tasks', label: 'Tasks', icon: 'tasks' },
+    { id: 'feedback', label: 'Feedback', icon: 'star' },
+    { id: 'staff', label: 'Staff', icon: 'staff' },
+    { id: 'rooms', label: 'Rooms & rates', icon: 'rooms' }
+  ],
+  staff: [
+    { id: 'tasks', label: 'Tasks', icon: 'tasks' }
+  ],
+  owner: [
+    { id: 'dashboard', label: 'Dashboard', icon: 'chart' },
+    { id: 'hotels', label: 'Hotels', icon: 'hotels' },
+    { id: 'settings', label: 'Platform settings', icon: 'settings' }
+  ]
+};
+
+/* ---------------- login ---------------- */
+function loginView() {
+  var role = UI.loginRole;
+  var copy = {
+    staff: { title: 'Staff Access', desc: 'Welcome to the hotel management dashboard. Manage requests, view tasks, and assist guests efficiently.', tab: 'Staff' },
+    admin: { title: 'Administrator Access', desc: 'Run the hotel: rooms and rates, the team, guest feedback and the guest portal passes.', tab: 'Hotel admin' },
+    owner: { title: 'Platform Access', desc: 'The whole platform: every hotel, its plan, its usage and what the team is doing today.', tab: 'Owner' }
+  }[role];
+  var h = hotel(UI.loginHotel);
+  var staffList = staffOf(h).filter(function (s) { return s.active; });
+  var email = role === 'owner' ? 'owner@rixora.ai' : (staffList[0] ? staffList[0].email : 'team@' + h.id + '.example');
+  var tabs = [['owner', 'Owner'], ['admin', 'Hotel admin'], ['staff', 'Staff']].map(function (t) {
+    return '<button data-act="loginRole" data-role="' + t[0] + '" class="' + (role === t[0] ? 'on' : '') + '">' + t[1] + '</button>';
+  }).join('');
+  var hotelField = role === 'owner' ? '' :
+    '<div class="field"><label for="lg-hotel">Hotel</label><select id="lg-hotel" data-sel="loginHotel">' +
+    HOTELS.map(function (x) { return '<option value="' + x.id + '"' + (x.id === UI.loginHotel ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') +
+    '</select></div>';
+  var staffField = role === 'staff' ?
+    '<div class="field"><label for="lg-email">Email</label><select id="lg-email" data-sel="loginEmail">' +
+    staffList.map(function (s) { return '<option value="' + esc(s.email) + '">' + esc(s.name) + ' · ' + deptLabel(s.dept) + '</option>'; }).join('') +
+    '</select></div>' :
+    '<div class="field"><label for="lg-email">Email</label><input id="lg-email" type="email" value="' + esc(email) + '" autocomplete="username"></div>';
+
+  return '<div class="login-wrap"><div class="login-card">' +
+    '<div class="login-visual">' +
+      '<div class="brand-row"><span class="mark">R</span><span>Rixora AI</span></div>' +
+      '<div><h2>' + copy.title + '</h2><p>' + copy.desc + '</p></div>' +
+      '<div class="vis-foot">Rixora Signature · hotel concierge platform</div>' +
+    '</div>' +
+    '<div class="login-form">' +
+      '<h1>Sign in</h1>' +
+      '<div class="sub">Choose the account you are signing in with.</div>' +
+      '<div class="role-tabs">' + tabs + '</div>' +
+      '<form data-form="login">' +
+        hotelField + staffField +
+        '<div class="field"><label for="lg-pass">Password</label><input id="lg-pass" type="password" value="demo1234" autocomplete="current-password"></div>' +
+        '<button class="btn btn-primary btn-block" type="submit" style="margin-top:6px">Sign in as ' + copy.tab + '</button>' +
+      '</form>' +
+      '<div class="login-note">Demo accounts: any password works. ' +
+        (role === 'owner' ? 'The owner sees every hotel on the platform.' : role === 'admin' ? 'The hotel admin sees one hotel.' : 'Staff see the requests for their own department.') +
+      '</div>' +
+      '<div class="guest-entry">' + I.qr + '<span>Staying at ' + esc(h.name) + '?</span><a class="link" href="#/guest">Open the guest portal</a></div>' +
+      '<div class="login-note" style="margin-top:16px">Sample data · this is a demo of Rixora AI, not a live hotel system.</div>' +
+    '</div>' +
+  '</div></div>';
+}
+
+/* ---------------- shell ---------------- */
+function navFor(role) { return NAV[role] || NAV.staff; }
+
+function shell(role, active, brandline, body) {
+  var h = curHotel();
+  var items = navFor(role).map(function (n) {
+    var href = '#/' + role + '/' + n.id;
+    return '<a class="nav-item ' + (n.id === active ? 'on' : '') + '" href="' + href + '">' + I[n.icon] + '<span>' + n.label + '</span></a>';
+  }).join('');
+  var who = '';
+  if (role === 'staff') {
+    var me = signedInStaff();
+    who = me ? '<b>' + esc(me.name) + '</b>' + deptLabel(me.dept) : '';
+  } else if (role === 'admin') {
+    who = '<b>' + esc(h.name) + '</b>Hotel administrator';
+  } else {
+    who = '<b>Marihan Emad</b>Platform owner';
+  }
+  var chip = role === 'owner' ? 'All hotels' : esc(h.name);
+  return '<div class="app">' +
+    '<aside class="sidebar">' +
+      '<div class="sidebar-head"><div class="sidebar-brand"><span class="mark">R</span><div><b>Rixora AI</b><em>SIGNATURE</em></div></div></div>' +
+      '<nav class="sidebar-nav">' + items + '</nav>' +
+      '<div class="sidebar-foot"><div class="who">' + who + '</div>' +
+        '<a class="signout" href="#/login" data-act="signout">' + I.out + ' Sign out</a></div>' +
+    '</aside>' +
+    '<main class="main"><div class="shell">' +
+      '<div class="topbar">' +
+        '<div><span class="eyebrow">Rixora Signature</span><div class="brandline">' + brandline + '</div></div>' +
+        '<div class="topbar-right"><span class="chip"><span class="dot"></span>' + chip + '</span>' +
+        '<span class="date-chip">' + todayLabel() + '</span></div>' +
+      '</div>' +
+      body +
+      '<div class="footer-note"><div>Built by Marihan Emad · <a href="https://marihanemad56.github.io" target="_blank" rel="noopener">portfolio</a></div>' +
+      '<div class="row" style="gap:12px"><span>Working demo on sample data</span><button data-act="reset">Reset demo</button></div></div>' +
+    '</div></main>' +
+  '</div>';
+}
+
+/* ---------------- admin ---------------- */
+function statBlock(n, label, detail) {
+  return '<div class="stat"><div class="n">' + n + '</div><div class="l">' + label + '</div>' + (detail ? '<div class="d">' + detail + '</div>' : '') + '</div>';
+}
+
+function adminHome() {
+  var h = curHotel();
+  var tasks = tasksOf(h);
+  var open = tasks.filter(function (t) { return t.status === 'OPEN'; }).length;
+  var prog = tasks.filter(function (t) { return t.status === 'IN_PROGRESS'; }).length;
+  var cards = [
+    { id: 'tasks', num: '01', kicker: 'Hotel operations', title: 'Tasks', text: 'Manage guest requests, assign work and follow every task through to completion.', foot: 'Open tasks', count: open + prog },
+    { id: 'feedback', num: '02', kicker: 'Guest experience', title: 'Feedback', text: 'Review guest ratings and comments to understand their experience at your hotel.', foot: 'Reviews', count: feedbackOf(h).length },
+    { id: 'staff', num: '03', kicker: 'Your team', title: 'Staff', text: 'Manage departments, accounts and who can sign in to the workspace.', foot: 'Team members', count: staffOf(h).length }
+  ].map(function (c) {
+    return '<a class="card-link" href="#/admin/' + c.id + '">' +
+      '<div class="card-top"><span class="card-num">' + c.num + '</span><span class="card-ico">' + I[c.id === 'tasks' ? 'tasks' : c.id === 'feedback' ? 'star' : 'staff'] + '</span></div>' +
+      '<div><span class="kicker">' + c.kicker + '</span><h3>' + c.title + '</h3><p>' + c.text + '</p></div>' +
+      '<div class="card-foot"><span>' + c.foot + '</span><span>' + c.count + ' ' + I.arrow + '</span></div>' +
+    '</a>';
+  }).join('');
+
+  return '<section class="hero">' +
+      '<div><span class="kicker">Staff workspace</span><h1>Welcome to your<br><em>hotel operations.</em></h1>' +
+      '<p>Everything your team needs, gathered in one place. Choose a section to get started.</p></div>' +
+      '<div class="hero-mark">R</div>' +
+    '</section>' +
+    '<section class="section"><div class="section-head"><div><span class="eyebrow">Your workspace</span><h2>Choose where to begin</h2></div>' +
+    '<span class="section-note">03 sections</span></div><div class="cards">' + cards + '</div></section>' +
+    '<section class="section"><div class="stats">' +
+      statBlock(open, 'Open requests', 'Waiting for someone to take them') +
+      statBlock(prog, 'In progress', 'Taken, not closed yet') +
+      statBlock(tasks.filter(function (t) { return t.status === 'DONE'; }).length, 'Closed', 'The guest sees these as done') +
+      statBlock(avgRating(h).toFixed(1) + '<span style="font-size:1rem;color:#897869">/5</span>', 'Guest rating', feedbackOf(h).length + ' reviews') +
+    '</div></section>';
+}
+
+function taskCard(t, opts) {
+  var mine = opts && opts.mine;
+  var meta = 'Room ' + esc(t.room) + ' · ' + esc(t.guest) + ' · ' + ago(t.createdAt);
+  var extra = '';
+  if (t.status === 'IN_PROGRESS') extra = '<div class="meta" style="margin-top:4px">Taken by ' + esc(t.claimedBy || 'the team') + ' · ' + ago(t.claimedAt) + '</div>';
+  if (t.status === 'DONE') extra = '<div class="meta" style="margin-top:4px">Closed by ' + esc(t.completedBy || 'the team') + ' · ' + ago(t.completedAt) + '</div>';
+  var acts = '';
+  if (t.status === 'OPEN') acts += '<button class="btn btn-sm btn-primary" data-act="take" data-id="' + t.id + '">Take task</button>';
+  if (t.status === 'IN_PROGRESS') acts += '<button class="btn btn-sm btn-primary" data-act="done" data-id="' + t.id + '">Mark done</button>';
+  if (t.status === 'DONE') acts += '<span class="pill done">Closed</span>';
+  return '<div class="task"><div class="main">' +
+    '<div class="top"><span class="title">' + esc(t.title) + '</span>' + statusPill(t.status) +
+    (t.priority === 'URGENT' ? '<span class="pill crit">Urgent</span>' : '') +
+    '<span class="pill muted">' + deptLabel(t.type) + '</span></div>' +
+    '<div class="meta">' + meta + '</div><div class="sum">' + esc(t.summary) + '</div>' + extra +
+    '</div><div class="acts">' + acts + '</div></div>';
+}
+
+function taskFilters() {
+  var statuses = [['ALL', 'All statuses'], ['OPEN', 'Open'], ['IN_PROGRESS', 'In progress'], ['DONE', 'Done']];
+  var prios = [['ALL', 'All priorities'], ['URGENT', 'Urgent'], ['NORMAL', 'Normal']];
+  return '<div class="filters">' + statuses.map(function (s) {
+    return '<button data-act="filter" data-kind="status" data-val="' + s[0] + '" class="' + (S.staffFilter === s[0] ? 'on' : '') + '">' + s[1] + '</button>';
+  }).join('') + '</div><div class="filters">' + prios.map(function (p) {
+    return '<button data-act="filter" data-kind="priority" data-val="' + p[0] + '" class="' + (S.priorityFilter === p[0] ? 'on' : '') + '">' + p[1] + '</button>';
+  }).join('') + '</div>';
+}
+
+function filteredTasks(h, departmentOnly) {
+  var list = tasksOf(h);
+  if (departmentOnly) list = list.filter(function (t) { return t.type === departmentOnly; });
+  if (S.staffFilter !== 'ALL') list = list.filter(function (t) { return t.status === S.staffFilter; });
+  if (S.priorityFilter !== 'ALL') list = list.filter(function (t) { return (t.priority || 'NORMAL') === S.priorityFilter; });
+  var order = { OPEN: 0, IN_PROGRESS: 1, DONE: 2 };
+  return list.sort(function (a, b) { return (order[a.status] - order[b.status]) || (b.createdAt - a.createdAt); });
+}
+
+function tasksPanel(h, departmentOnly, note) {
+  var all = tasksOf(h);
+  var list = filteredTasks(h, departmentOnly);
+  return '<div class="stats">' +
+      statBlock(all.filter(function (t) { return departmentOnly ? t.type === departmentOnly : true; }).length, 'Total tasks', note || 'All departments') +
+      statBlock(all.filter(function (t) { return t.status === 'OPEN' && (!departmentOnly || t.type === departmentOnly); }).length, 'Open', 'Waiting to be taken') +
+      statBlock(all.filter(function (t) { return t.status === 'IN_PROGRESS' && (!departmentOnly || t.type === departmentOnly); }).length, 'In progress', 'Taken by a team member') +
+      statBlock(all.filter(function (t) { return t.status === 'DONE' && (!departmentOnly || t.type === departmentOnly); }).length, 'Done', 'Closed and visible to the guest') +
+    '</div>' + taskFilters() +
+    '<div class="panel"><div class="panel-head"><div><h3>Requests</h3><div class="sub">Created by the guest concierge, routed to the right department</div></div>' +
+    '<span class="pill muted">' + list.length + ' shown</span></div>' +
+    (list.length ? '<div class="task-list">' + list.map(function (t) { return taskCard(t); }).join('') + '</div>'
+      : '<div class="empty"><b>Nothing here</b>Requests from the guest concierge appear in this list. <a class="link" href="#/guest">Open the guest portal</a> and ask for towels to see one arrive.</div>') +
+    '</div>';
+}
+
+function adminTasks() {
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Hotel operations</span><h2>Tasks</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">Every guest request for this hotel, by department and status.</div></div>' +
+    '<span class="section-note">' + curHotel().name + '</span></div>' + tasksPanel(curHotel(), null) + '</section>';
+}
+
+function adminFeedback() {
+  var h = curHotel();
+  var list = feedbackOf(h).slice().sort(function (a, b) { return b.createdAt - a.createdAt; });
+  var avg = avgRating(h);
+  var counts = [0, 0, 0, 0, 0];
+  list.forEach(function (f) { counts[5 - Math.min(5, Math.max(1, f.rating))]++; });
+  var bars = counts.map(function (c, i) {
+    var w = list.length ? Math.round((c / list.length) * 100) : 0;
+    return '<div class="row" style="gap:10px;font-size:.8rem;color:#5c5147"><span style="width:52px">' + (5 - i) + ' stars</span>' +
+      '<span style="flex:1;height:6px;background:#f4eee6;border-radius:3px;display:block;overflow:hidden"><span style="display:block;height:6px;width:' + w + '%;background:#c5a77d"></span></span>' +
+      '<span style="width:24px;text-align:right">' + c + '</span></div>';
+  }).join('');
+  var rows = list.map(function (f) {
+    return '<div class="task"><div class="main"><div class="top">' + starsRow(f.rating) +
+      '<span class="pill muted">' + esc(f.category || 'Guest rating') + '</span></div>' +
+      '<div class="sum">' + (f.text ? esc(f.text) : '<span class="muted">No comment left</span>') + '</div>' +
+      '<div class="meta">' + esc(f.guest) + ' · room ' + esc(f.room) + ' · ' + ago(f.createdAt) + ' · ' + esc(f.source || 'Guest portal') + '</div></div></div>';
+  }).join('');
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Guest experience</span><h2>Feedback</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">Ratings and comments sent from the guest portal.</div></div>' +
+    '<span class="section-note">' + list.length + ' reviews</span></div>' +
+    '<div class="panel" style="margin-bottom:16px"><div class="panel-body row" style="gap:18px;align-items:center">' +
+      '<div style="font-family:var(--serif);font-size:2.6rem;line-height:1;color:#211c18">' + avg.toFixed(1) + '</div>' + starsRow(avg) +
+      '<div style="flex:1;min-width:180px" class="stack">' + bars + '</div>' +
+    '</div></div>' +
+    '<div class="panel">' + (rows || '<div class="empty"><b>No reviews yet</b>Ratings sent from the guest portal appear here.</div>') + '</div></section>';
+}
+
+function adminStaff() {
+  var h = curHotel();
+  var rows = staffOf(h).map(function (s) {
+    return '<div class="tr c-staff">' +
+      '<div data-label="Name"><span class="cell-strong">' + esc(s.name) + '</span></div>' +
+      '<div data-label="Role">' + esc(s.role) + '</div>' +
+      '<div data-label="Department">' + deptLabel(s.dept) + '</div>' +
+      '<div data-label="Email"><span class="mono">' + esc(s.email) + '</span></div>' +
+      '<div data-label="Status"><button class="btn btn-sm" data-act="toggleStaff" data-email="' + esc(s.email) + '">' + (s.active ? 'Active' : 'Paused') + '</button></div>' +
+    '</div>';
+  }).join('');
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Your team</span><h2>Staff</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">Accounts that can sign in to this hotel\u2019s workspace.</div></div>' +
+    '<span class="section-note">' + staffOf(h).length + ' people</span></div>' +
+    '<div class="panel" style="margin-bottom:16px"><div class="tbl">' +
+      '<div class="tr th c-staff"><span>Name</span><span>Role</span><span>Department</span><span>Email</span><span>Status</span></div>' + rows +
+    '</div></div>' +
+    '<div class="panel"><div class="panel-head"><div><h3>Add a staff member</h3><div class="sub">They appear in the sign-in list right away</div></div></div>' +
+    '<div class="panel-body"><form data-form="staff" class="row" style="gap:10px;align-items:flex-end">' +
+      '<div class="field" style="flex:1;min-width:150px"><label for="s-name">Name</label><input id="s-name" name="name" placeholder="Yara Fouad" required></div>' +
+      '<div class="field" style="flex:1;min-width:150px"><label for="s-role">Role</label><input id="s-role" name="role" placeholder="Housekeeping attendant" required></div>' +
+      '<div class="field" style="flex:1;min-width:150px"><label for="s-dept">Department</label><select id="s-dept" name="dept">' +
+        DEPARTMENTS.map(function (d) { return '<option value="' + d.key + '">' + d.label + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field" style="flex:1.4;min-width:180px"><label for="s-email">Email</label><input id="s-email" name="email" type="email" placeholder="yara@hotel.example" required></div>' +
+      '<button class="btn btn-gold" type="submit">Add person</button>' +
+    '</form></div></div></section>';
+}
+
+function adminRooms() {
+  var h = curHotel();
+  var list = roomTypesOf(h);
+  var rows = list.map(function (rt) {
+    return '<div class="tr c-rooms">' +
+      '<div data-label="Room type"><span class="cell-strong">' + esc(rt.name) + '</span>' + (rt.added ? '<span class="sub">added here</span>' : '') + '</div>' +
+      '<div data-label="View">' + esc(rt.view) + '</div>' +
+      '<div data-label="Size">' + rt.size + ' m²</div>' +
+      '<div data-label="Sleeps">' + rt.guests + '</div>' +
+      '<div data-label="Rate / night"><span class="row" style="gap:4px"><span class="muted small">$</span><input class="rate-input" style="width:82px;border:1px solid var(--border);border-radius:7px;padding:6px 8px;background:#fff" type="number" min="0" step="5" value="' + rt.rate + '" data-rate="' + esc(rt.id) + '" aria-label="Rate for ' + esc(rt.name) + '"><span class="saved" id="saved-' + esc(rt.id) + '" style="font-size:.7rem;color:var(--ok);opacity:0">saved</span></span></div>' +
+      '<div data-label="Breakfast">' + (rt.breakfast ? 'Included' : 'Room only') + '</div>' +
+      '<div data-label="On sale"><button class="btn btn-sm" data-act="toggleRoom" data-id="' + esc(rt.id) + '">' + (rt.open ? 'On sale' : 'Stopped') + '</button></div>' +
+    '</div>';
+  }).join('');
+
+  var qrRows = h.roomNumbers.map(function (no, idx) {
+    var type = h.roomTypes[idx % h.roomTypes.length].name;
+    var tok = (S.passes[h.id] || {})[no] || '';
+    return '<div class="tr c-qr">' +
+      '<div data-label="Room"><span class="cell-strong">' + esc(no) + '</span></div>' +
+      '<div data-label="Room type">' + esc(type) + '</div>' +
+      '<div data-label="Pass"><span class="mono">' + esc(tok.slice(0, 10)) + '…</span></div>' +
+      '<div data-label="Status"><span class="pill done">Active</span></div>' +
+      '<div class="actions" data-label="Actions"><button class="btn btn-sm" data-act="showQr" data-room="' + esc(no) + '">Show QR</button>' +
+      '<button class="btn btn-sm" data-act="regen" data-room="' + esc(no) + '">New pass</button></div>' +
+    '</div>';
+  }).join('');
+
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Inventory</span><h2>Rooms &amp; rates</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">A rate changed here is what the concierge quotes to the guest, straight away.</div></div>' +
+    '<span class="section-note">' + list.length + ' room types</span></div>' +
+    '<div class="panel" style="margin-bottom:16px"><div class="tbl">' +
+      '<div class="tr th c-rooms"><span>Room type</span><span>View</span><span>Size</span><span>Sleeps</span><span>Rate</span><span>Breakfast</span><span>On sale</span></div>' + rows +
+    '</div></div>' +
+    '<div class="panel" style="margin-bottom:16px"><div class="panel-head"><div><h3>Add a room type</h3><div class="sub">It becomes answerable in the guest chat as soon as you add it</div></div></div>' +
+    '<div class="panel-body"><form data-form="room" class="row" style="gap:10px;align-items:flex-end">' +
+      '<div class="field" style="flex:1.4;min-width:150px"><label for="r-name">Name</label><input id="r-name" name="name" placeholder="Deluxe Pool View" required></div>' +
+      '<div class="field" style="flex:1;min-width:110px"><label for="r-view">View</label><input id="r-view" name="view" placeholder="Pool" required></div>' +
+      '<div class="field" style="flex:.7;min-width:90px"><label for="r-size">Size m²</label><input id="r-size" name="size" type="number" min="10" max="300" value="36" required></div>' +
+      '<div class="field" style="flex:.7;min-width:90px"><label for="r-guests">Sleeps</label><input id="r-guests" name="guests" type="number" min="1" max="8" value="2" required></div>' +
+      '<div class="field" style="flex:.8;min-width:100px"><label for="r-rate">Rate $</label><input id="r-rate" name="rate" type="number" min="20" step="5" value="200" required></div>' +
+      '<button class="btn btn-gold" type="submit">Add room</button>' +
+    '</form></div></div>' +
+    '<div class="panel"><div class="panel-head"><div><h3>Guest portal QR passes</h3><div class="sub">Each pass opens the guest portal for one room. A new pass cancels the old link.</div></div></div>' +
+    '<div class="tbl"><div class="tr th c-qr"><span>Room</span><span>Room type</span><span>Pass</span><span>Status</span><span></span></div>' + qrRows + '</div></div>' +
+    '</section>';
+}
+
+/* ---------------- staff ---------------- */
+function staffTasks() {
+  var h = curHotel();
+  var me = signedInStaff();
+  var dept = me ? me.dept : null;
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Hotel operations</span><h2>Tasks</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">' + (me ? 'Signed in as ' + esc(me.name) + ' · ' + deptLabel(dept) + '. You see requests for your department.' : '') + '</div></div>' +
+    '<span class="section-note">' + h.name + '</span></div>' +
+    tasksPanel(h, dept, dept ? deptLabel(dept) + ' only' : '') +
+    '<div class="panel" style="margin-top:16px"><div class="panel-body small muted">When you take a request it leaves the other lists, so the same job is not done twice. When you close it, the guest sees it as done in the portal.</div></div>' +
+    '</section>';
+}
+
+/* ---------------- owner ---------------- */
+function ownerAggregate() {
+  var a = { messages: 0, bot: 0, created: 0, done: 0, ratingSum: 0, ratingCount: 0, mrr: 0, open: 0, daily: new Array(14).fill(0) };
+  HOTELS.forEach(function (h) {
+    var c = countersOf(h);
+    a.messages += h.usage.messages + c.messagesIn;
+    a.bot += h.usage.bot + c.botReplies;
+    a.created += h.usage.tasksCreated + c.tasksCreated;
+    a.done += h.usage.tasksDone + c.tasksDone;
+    a.open += tasksOf(h).filter(function (t) { return t.status !== 'DONE'; }).length;
+    a.mrr += PLAN_META[h.plan].price;
+    h.usage.daily.forEach(function (v, i) { a.daily[i] += v; });
+    a.daily[13] += c.messagesIn;
+    feedbackOf(h).forEach(function (f) { a.ratingSum += f.rating; a.ratingCount++; });
+  });
+  a.automation = a.messages ? a.bot / a.messages : 0;
+  a.rating = a.ratingCount ? a.ratingSum / a.ratingCount : 0;
+  return a;
+}
+
+function ownerChart(daily) {
+  var max = Math.max.apply(null, daily);
+  var bars = daily.map(function (v, i) {
+    var hPct = Math.max(4, Math.round((v / max) * 100));
+    var label = (i % 3 === 0 || i === daily.length - 1) ? '<span>' + dayLabel(daily.length - 1 - i) + '</span>' : '';
+    return '<div class="bar" style="height:' + hPct + '%" title="' + v + ' guest messages"><i style="height:100%"></i>' + label + '</div>';
+  }).join('');
+  return '<div class="chart-wrap"><div class="chart">' + bars + '</div></div>';
+}
+
+function ownerDashboard() {
+  var a = ownerAggregate();
+  var planCount = { Pro: 0, Basic: 0, Free: 0 };
+  HOTELS.forEach(function (h) { planCount[h.plan] = (planCount[h.plan] || 0) + 1; });
+  var acts = S.activity.slice(0, 6).map(function (x) {
+    return '<div class="act"><span>' + esc(x.text) + '</span><span class="when">' + ago(x.ts) + '</span></div>';
+  }).join('');
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Platform overview</span><h2>Dashboard</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">Every hotel on the platform, last 30 days.</div></div>' +
+    '<span class="section-note">' + HOTELS.length + ' hotels</span></div>' +
+    '<div class="stats">' + statBlock(a.messages.toLocaleString('en-US'), 'Guest messages', 'last 30 days') +
+      statBlock(pct(a.automation), 'Automation', 'answered without staff') +
+      statBlock(a.created.toLocaleString('en-US'), 'Tasks created', a.done.toLocaleString('en-US') + ' closed · ' + a.open + ' open') +
+      statBlock(money(a.mrr), 'Monthly revenue', planCount.Pro + ' Pro · ' + planCount.Basic + ' Basic') + '</div>' +
+    '<div class="panel" style="margin-bottom:16px"><div class="panel-head"><div><h3>Guest messages</h3><div class="sub">Every hotel together, last 14 days</div></div><span class="pill pro">' + a.rating.toFixed(1) + '/5 rating</span></div>' +
+    '<div class="panel-body">' + ownerChart(a.daily) + '</div></div>' +
+    '<div class="panel"><div class="panel-head"><div><h3>Recent activity</h3><div class="sub">Created by the demo as you click</div></div></div><div class="panel-body">' + acts + '</div></div>' +
+    '</section>';
+}
+
+function ownerHotels() {
+  var rows = HOTELS.map(function (h) {
+    var c = countersOf(h);
+    var msgs = h.usage.messages + c.messagesIn;
+    var auto = msgs ? (h.usage.bot + c.botReplies) / msgs : 0;
+    var openTasks = tasksOf(h).filter(function (t) { return t.status !== 'DONE'; }).length;
+    return '<div class="tr c-hotels">' +
+      '<div data-label="Hotel"><span class="cell-strong">' + esc(h.name) + '</span><span class="sub">' + esc(h.city) + '</span></div>' +
+      '<div data-label="Plan">' + planPill(h.plan) + '</div>' +
+      '<div data-label="Rooms">' + h.roomNumbers.length + '</div>' +
+      '<div data-label="Messages">' + msgs.toLocaleString('en-US') + '</div>' +
+      '<div data-label="Automation">' + pct(auto) + '</div>' +
+      '<div data-label="Open tasks">' + openTasks + '</div>' +
+      '<div data-label="Rating">' + avgRating(h).toFixed(1) + '</div>' +
+      '<div class="actions" data-label=""><button class="btn btn-sm" data-act="openAdmin" data-hotel="' + h.id + '">Open as admin</button></div>' +
+    '</div>';
+  }).join('');
+  var planCount = { Pro: 0, Basic: 0, Free: 0 };
+  HOTELS.forEach(function (h) { planCount[h.plan] = (planCount[h.plan] || 0) + 1; });
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Tenants</span><h2>Hotels</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">Every hotel, its plan and what it is doing this month.</div></div>' +
+    '<span class="section-note">' + HOTELS.length + ' hotels</span></div>' +
+    '<div class="panel" style="margin-bottom:16px"><div class="tbl">' +
+      '<div class="tr th c-hotels"><span>Hotel</span><span>Plan</span><span>Rooms</span><span>Messages</span><span>Automation</span><span>Open tasks</span><span>Rating</span><span></span></div>' + rows +
+    '</div></div>' +
+    '<div class="panel"><div class="panel-head"><div><h3>Subscription</h3><div class="sub">Plans, billing and what each hotel is on</div></div><span class="pill muted">Stripe · test mode</span></div>' +
+    '<div class="panel-body"><div class="kv"><span>Pro</span><b>' + planCount.Pro + ' hotels · ' + money(planCount.Pro * 149) + '/mo</b></div>' +
+    '<div class="kv"><span>Basic</span><b>' + planCount.Basic + ' hotel · ' + money(planCount.Basic * 79) + '/mo</b></div>' +
+    '<div class="kv"><span>Free</span><b>' + planCount.Free + ' hotel · trial ends 9 Jan 2027</b></div>' +
+    '<div class="kv"><span>Next invoice</span><b>1 January 2027</b></div>' +
+    '<div class="kv"><span>Total</span><b>' + money(planCount.Pro * 149 + planCount.Basic * 79) + ' / month</b></div>' +
+    '<div class="small muted" style="margin-top:12px">Billing figures are sample numbers. No Stripe account is connected to this demo, so nothing is charged.</div>' +
+    '</div></div></section>';
+}
+
+function ownerSettings() {
+  var p = S.platform || {};
+  function sw(key, label, desc, on) {
+    return '<div class="tr" style="grid-template-columns:1fr auto"><div><span class="cell-strong">' + label + '</span><span class="sub">' + desc + '</span></div>' +
+      '<div class="actions"><button class="btn btn-sm ' + (on ? 'btn-primary' : '') + '" data-act="platform" data-key="' + key + '">' + (on ? 'On' : 'Off') + '</button></div></div>';
+  }
+  return '<section class="section"><div class="section-head"><div><span class="kicker">Platform</span><h2>Platform settings</h2>' +
+    '<div class="sub small muted" style="margin-top:4px">Settings that apply to every hotel on the platform.</div></div>' +
+    '<span class="section-note">Demo</span></div>' +
+    '<div class="panel"><div class="tbl">' +
+      sw('selfSignup', 'Hotel self sign-up', 'Let a new hotel create its own workspace and start a trial.', p.selfSignup) +
+      sw('pinQr', 'Require a PIN with QR passes', 'A guest pass also asks for the last four digits of the room phone.', p.pinQr) +
+      '<div class="tr" style="grid-template-columns:1fr auto"><div><span class="cell-strong">Trial length</span><span class="sub">Days a new hotel gets before the first invoice.</span></div>' +
+      '<div class="actions"><select class="select" data-sel="trialDays" style="border:1px solid var(--border);border-radius:7px;padding:6px 8px;background:#fff">' +
+      [7, 14, 30].map(function (d) { return '<option value="' + d + '"' + (p.trialDays === d ? ' selected' : '') + '>' + d + ' days</option>'; }).join('') +
+      '</select></div></div>' +
+    '</div></div>' +
+    '<div class="panel" style="margin-top:16px"><div class="panel-body small muted">These toggles are saved in this browser with the rest of the demo state.</div></div></section>';
+}
+
+/* ---------------- guest portal ---------------- */
+function chatMessageHtml(m) {
+  var lines = '';
+  if (m.lines && m.lines.length) {
+    lines = '<div class="lines">' + m.lines.map(function (l) {
+      return '<div class="line"><span class="k">' + esc(l.k) + '</span><span class="v">' + esc(l.v) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  var offer = m.offer ? '<div style="margin-top:10px"><button class="chip-q" data-act="frontdesk" data-q="' + esc(m.offer) + '">Send this to the front desk</button></div>' : '';
+  var src = m.src ? '<span class="src">' + esc(m.src) + ' · ' + clock(m.ts) + '</span>' : '';
+  return '<div class="msg ' + (m.role === 'guest' ? 'guest' : 'bot') + '"><div class="bubble">' + esc(m.text) + lines + offer + src + '</div></div>';
+}
+
+function guestRequests(h) {
+  var mine = tasksOf(h).filter(function (t) { return t.room === h.stay.room; })
+    .sort(function (a, b) { return b.createdAt - a.createdAt; }).slice(0, 5);
+  if (!mine.length) {
+    return '<div class="small muted" style="padding:12px 0 4px;border-top:1px solid #f0eeec">No requests yet. Ask the concierge for towels or room service and it appears here.</div>';
+  }
+  return mine.map(function (t) {
+    var cls = t.status === 'DONE' ? 'done' : t.status === 'IN_PROGRESS' ? 'prog' : 'open';
+    var detail = t.status === 'DONE'
+      ? 'Done' + (t.completedBy ? ' · ' + esc(t.completedBy) : '') + ' · ' + ago(t.completedAt)
+      : t.status === 'IN_PROGRESS'
+        ? 'In progress' + (t.claimedBy ? ' · ' + esc(t.claimedBy) : '') + ' · ' + ago(t.claimedAt)
+        : 'Sent to ' + deptLabel(t.type).toLowerCase() + ' · ' + ago(t.createdAt);
+    return '<div class="req"><span class="sdot ' + cls + '"></span><div class="body"><div class="t">' + esc(t.title) + '</div><div class="m">' + detail + '</div></div>' +
+      (t.status === 'DONE' ? '<span class="pill done">Done</span>' : t.status === 'IN_PROGRESS' ? '<span class="pill prog">In progress</span>' : '<span class="pill open">Open</span>') + '</div>';
+  }).join('');
+}
+
+function guestPortal() {
+  var h = curHotel();
+  var msgs = S.messages[h.id] || [];
+  var chips = ['What time is breakfast?', 'How much is a sea view room?', 'Send extra towels to my room', 'Is there a gym?', 'Where can I park?'];
+  var rating = avgRating(h);
+  return '<div class="portal">' +
+    '<header class="portal-head">' +
+      '<div class="portal-brand"><span class="mark">R</span><div><div>Rixora AI · Guest Concierge</div><div class="small" style="color:#78716c;font-weight:400">' + esc(h.name) + '</div></div></div>' +
+      '<div class="portal-actions"><span class="room-badge">Room ' + esc(h.stay.room) + '</span>' +
+      '<button class="btn btn-sm" data-act="feedback">Rate your stay</button>' +
+      '<a class="btn btn-sm" href="#/login">Sign in</a></div>' +
+    '</header>' +
+    '<div class="portal-main">' +
+      '<aside class="pcard">' +
+        '<div class="pcard-head"><h2>' + esc(h.name) + '</h2><div class="city">' + esc(h.city) + ', Egypt</div>' +
+        '<div class="row" style="gap:6px;margin-top:8px;font-size:.8rem;color:#57534e">' + starsRow(rating) + '<span>' + rating.toFixed(1) + ' · ' + feedbackOf(h).length + ' reviews</span></div></div>' +
+        '<div class="panel-body" style="padding-top:12px">' +
+          '<div class="kv"><span>Guest</span><b>' + esc(h.stay.guest) + '</b></div>' +
+          '<div class="kv"><span>Room</span><b>' + esc(h.stay.room) + ' · floor ' + esc(h.stay.floor) + '</b></div>' +
+          '<div class="kv"><span>Stay</span><b>' + esc(h.stay.from) + ' – ' + esc(h.stay.to) + '</b></div>' +
+          '<div class="kv"><span>Check-in</span><b>' + esc(h.checkin) + '</b></div>' +
+          '<div class="kv"><span>Check-out</span><b>' + esc(h.checkout) + '</b></div>' +
+          '<div style="margin-top:14px"><button class="btn btn-block" data-act="qr">' + I.qr + ' Open room pass</button></div>' +
+          '<div style="margin-top:18px"><div class="cell-strong small">Your requests</div><div class="small muted">Moves when the team picks it up</div></div>' +
+          guestRequests(h) +
+        '</div>' +
+      '</aside>' +
+      '<section class="chat">' +
+        '<div class="chat-head"><span class="live"></span><div style="min-width:0"><div class="who">Rixora Concierge</div><div class="status">Answers from the hotel\u2019s own records</div></div><span class="badge">Room ' + esc(h.stay.room) + '</span></div>' +
+        '<div class="chat-log" id="chatLog">' + msgs.map(chatMessageHtml).join('') + '</div>' +
+        '<div class="chips">' + chips.map(function (c) { return '<button class="chip-q" data-act="chip" data-text="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
+        '<form class="composer" data-form="chat"><input id="chatInput" autocomplete="off" placeholder="Ask about the room, rates, restaurants…" aria-label="Message the concierge"><button class="send" type="submit" aria-label="Send">' + I.send + '</button></form>' +
+      '</section>' +
+    '</div>' +
+    '<div style="width:min(100% - 32px,1080px);margin:0 auto;padding-bottom:22px" class="small muted">Working demo on sample data · built by Marihan Emad</div>' +
+  '</div>';
+}
+
+/* ---------------- modals ---------------- */
+function qrModalHtml() {
+  var m = UI.modal;
+  if (!m || m.type !== 'qr') return '';
+  var h = curHotel();
+  var room = m.room;
+  var link = passPayload(h, room);
+  var idx = h.roomNumbers.indexOf(room);
+  var type = h.roomTypes[(idx < 0 ? 0 : idx) % h.roomTypes.length].name;
+  return '<div class="modal" data-act="closeModal"><div class="modal-card" data-stop="1">' +
+    '<h3>Room ' + esc(room) + ' pass</h3><div class="sub">' + esc(h.name) + ' · ' + esc(type) + '</div>' +
+    '<div class="qr-box">' + qrSvg(link, 5) + '</div>' +
+    '<div class="pass-meta"><span>This code opens the guest concierge for room ' + esc(room) + '.</span><code>' + esc(link) + '</code></div>' +
+    '<div class="row" style="margin-top:16px;gap:8px"><button class="btn btn-primary" style="flex:1" data-act="copyLink" data-url="' + esc(link) + '">Copy link</button>' +
+    '<button class="btn" data-act="closeModal">Close</button></div>' +
+    '<div class="small muted" style="margin-top:12px">In the product the code is a signed token that expires at checkout. Here it points at this demo page.</div>' +
+    '</div></div>';
+}
+
+function feedbackModalHtml() {
+  var m = UI.modal;
+  if (!m || m.type !== 'feedback') return '';
+  var h = curHotel();
+  var stars = [1, 2, 3, 4, 5].map(function (n) {
+    return '<button type="button" data-act="star" data-n="' + n + '" class="' + (m.rating >= n ? 'on' : '') + '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '">' + I.starSolid(m.rating >= n) + '</button>';
+  }).join('');
+  return '<div class="modal" data-act="closeModal"><div class="modal-card" data-stop="1">' +
+    '<h3>How was your stay?</h3><div class="sub">' + esc(h.name) + ' · room ' + esc(h.stay.room) + '</div>' +
+    '<div class="stars">' + stars + '</div>' +
+    '<form data-form="feedback"><div class="field" style="margin-top:12px"><label for="fbText">Anything the team should know (optional)</label>' +
+    '<textarea id="fbText" rows="3" placeholder="The room was ready early, the towels came in ten minutes…"></textarea></div>' +
+    '<div class="row" style="margin-top:14px;gap:8px"><button class="btn btn-primary" style="flex:1" type="submit"' + (m.rating ? '' : ' disabled') + '>Send feedback</button>' +
+    '<button class="btn" type="button" data-act="closeModal">Cancel</button></div></form>' +
+    '<div class="small muted" style="margin-top:12px">Your rating goes to the hotel dashboard and the owner view.</div>' +
+    '</div></div>';
+}
+/* ============================================================
+   Router, session and actions
+   ============================================================ */
+function parseRoute() {
+  var raw = location.hash.replace(/^#/, '');
+  var parts = raw.split('/').filter(Boolean);
+  if (!parts.length) return { name: 'login' };
+  if (parts[0] === 'login') return { name: 'login' };
+  if (parts[0] === 'guest') return { name: 'guest' };
+  if (parts[0] === 'admin') return { name: 'admin', page: parts[1] || 'home' };
+  if (parts[0] === 'staff') return { name: 'staff', page: parts[1] || 'tasks' };
+  if (parts[0] === 'owner') return { name: 'owner', page: parts[1] || 'dashboard' };
+  return { name: 'login' };
+}
+
+function roleHome(role) {
+  if (role === 'owner') return '#/owner/dashboard';
+  if (role === 'admin') return '#/admin/home';
+  return '#/staff/tasks';
+}
+
+function render() {
+  var route = parseRoute();
+  var app = document.getElementById('app');
+  var session = S.session;
+  var html;
+
+  if (route.name === 'guest') {
+    html = guestPortal();
+  } else if (route.name === 'login') {
+    html = loginView();
+  } else if (!session || session.role !== route.name) {
+    UI.loginRole = route.name;
+    if (route.name === 'admin' || route.name === 'staff') UI.loginHotel = S.hotel;
+    html = loginView();
+  } else if (route.name === 'admin') {
+    var body = route.page === 'tasks' ? adminTasks() : route.page === 'feedback' ? adminFeedback()
+      : route.page === 'staff' ? adminStaff() : route.page === 'rooms' ? adminRooms() : adminHome();
+    html = shell('admin', route.page === 'tasks' || route.page === 'feedback' || route.page === 'staff' || route.page === 'rooms' ? route.page : 'home',
+      'Hotel Management Workspace', body);
+  } else if (route.name === 'staff') {
+    html = shell('staff', 'tasks', 'Staff Task Board', staffTasks());
+  } else {
+    var body2 = route.page === 'hotels' ? ownerHotels() : route.page === 'settings' ? ownerSettings() : ownerDashboard();
+    html = shell('owner', route.page === 'hotels' ? 'hotels' : route.page === 'settings' ? 'settings' : 'dashboard', 'Platform Owner Console', body2);
+  }
+
+  app.innerHTML = html + modalHtml();
+  var log = document.getElementById('chatLog');
+  if (log) log.scrollTop = log.scrollHeight;
+  var input = document.getElementById('chatInput');
+  if (input && UI.draft) input.value = UI.draft;
+  if (input && UI.focusInput) { input.focus(); UI.focusInput = false; }
+}
+
+function modalHtml() { return qrModalHtml() + feedbackModalHtml(); }
+
+/* ---------------- chat + tasks ---------------- */
+function sendMessage(text) {
+  text = String(text || '').trim();
+  if (!text) return;
+  var h = curHotel();
+  if (!S.messages[h.id]) S.messages[h.id] = [];
+  S.messages[h.id].push({ role: 'guest', text: text, ts: nowTs() });
+  S.counters[h.id].messagesIn++;
+  var reply = conciergeReply(h, text);
+  S.messages[h.id].push({ role: 'bot', text: reply.text, lines: reply.lines, src: reply.src, offer: reply.offerFrontDesk || null, ts: nowTs() });
+  S.counters[h.id].botReplies++;
+  if (reply.openFeedback) UI.modal = { type: 'feedback', rating: 0 };
+  UI.draft = '';
+  UI.focusInput = true;
+  save();
+  render();
+}
+
+function askFrontDesk(q) {
+  var h = curHotel();
+  var reply = makeTaskReply(h, 'OTHER', 'Question for the front desk', q);
+  S.messages[h.id].push({ role: 'bot', text: reply.text, src: reply.src, ts: nowTs() });
+  S.counters[h.id].botReplies++;
+  save();
+  render();
+}
+
+function actorName() {
+  var s = S.session;
+  if (!s) return 'Front desk';
+  if (s.role === 'staff') {
+    var me = signedInStaff();
+    return me ? me.name : 'Staff';
+  }
+  if (s.role === 'admin') return 'Hotel admin';
+  return 'Owner';
+}
+
+function takeTask(id) {
+  var t = null;
+  S.tasks.forEach(function (x) { if (x.id === id) t = x; });
+  if (!t) return;
+  var who = actorName();
+  t.status = 'IN_PROGRESS';
+  t.claimedBy = who;
+  t.claimedAt = nowTs();
+  logActivity(who + ' took \u201C' + t.title + '\u201D for room ' + t.room);
+  save();
+  toast('Taken. The guest sees it as in progress.');
+  render();
+}
+
+function closeTask(id) {
+  var h = curHotel();
+  var t = null;
+  S.tasks.forEach(function (x) { if (x.id === id) t = x; });
+  if (!t) return;
+  var who = actorName();
+  t.status = 'DONE';
+  t.completedBy = who;
+  t.completedAt = nowTs();
+  if (!t.claimedBy) { t.claimedBy = who; t.claimedAt = nowTs(); }
+  S.counters[h.id].tasksDone++;
+  logActivity(who + ' closed \u201C' + t.title + '\u201D for room ' + t.room);
+  save();
+  toast('Closed. The guest sees it as done.');
+  render();
+}
+
+function copyText(t) {
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('Link copied'); } catch (e) { toast('Copy this link from the box above'); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () { toast('Link copied'); }, fallback);
+  } else fallback();
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  var h = curHotel();
+
+  if (act === 'closeModal') {
+    if (e.target.closest('[data-stop]') && e.target !== el) return;
+    UI.modal = null;
+    render();
+    return;
+  }
+  if (act === 'loginRole') {
+    UI.loginRole = el.getAttribute('data-role');
+    render();
+    return;
+  }
+  if (act === 'signout') {
+    S.session = null;
+    save();
+    UI.loginRole = 'staff';
+    return;
+  }
+  if (act === 'qr') { UI.modal = { type: 'qr', room: h.stay.room }; render(); return; }
+  if (act === 'showQr') { UI.modal = { type: 'qr', room: el.getAttribute('data-room') }; render(); return; }
+  if (act === 'regen') {
+    var room = el.getAttribute('data-room');
+    S.passes[h.id][room] = newToken();
+    logActivity('New QR pass issued for room ' + room + ' · ' + h.city);
+    save();
+    toast('New pass for room ' + room + '. The old link stops working.');
+    render();
+    return;
+  }
+  if (act === 'copyLink') { copyText(el.getAttribute('data-url')); return; }
+  if (act === 'feedback') { UI.modal = { type: 'feedback', rating: 0 }; render(); return; }
+  if (act === 'star') {
+    UI.modal = { type: 'feedback', rating: parseInt(el.getAttribute('data-n'), 10) };
+    var draft = document.getElementById('fbText');
+    if (draft) UI.fbDraft = draft.value;
+    render();
+    var again = document.getElementById('fbText');
+    if (again && UI.fbDraft) again.value = UI.fbDraft;
+    return;
+  }
+  if (act === 'chip') { sendMessage(el.getAttribute('data-text')); return; }
+  if (act === 'frontdesk') { askFrontDesk(el.getAttribute('data-q')); return; }
+  if (act === 'take') { takeTask(el.getAttribute('data-id')); return; }
+  if (act === 'done') { closeTask(el.getAttribute('data-id')); return; }
+  if (act === 'filter') {
+    if (el.getAttribute('data-kind') === 'status') S.staffFilter = el.getAttribute('data-val');
+    else S.priorityFilter = el.getAttribute('data-val');
+    save();
+    render();
+    return;
+  }
+  if (act === 'toggleRoom') {
+    var rid = el.getAttribute('data-id');
+    S.closed = S.closed || {};
+    S.closed[h.id] = S.closed[h.id] || {};
+    var list = roomTypesOf(h);
+    var cur = null;
+    list.forEach(function (r) { if (r.id === rid) cur = r; });
+    S.closed[h.id][rid] = !!(cur && cur.open);
+    logActivity((S.closed[h.id][rid] ? 'Stopped selling ' : 'Put back on sale: ') + (cur ? cur.name : rid) + ' · ' + h.city);
+    save();
+    toast(S.closed[h.id][rid] ? 'Stop-sell set. The concierge will not offer it.' : 'Back on sale.');
+    render();
+    return;
+  }
+  if (act === 'toggleStaff') {
+    var email = el.getAttribute('data-email');
+    staffOf(h).forEach(function (s) { if (s.email === email) s.active = !s.active; });
+    save();
+    render();
+    return;
+  }
+  if (act === 'platform') {
+    var key = el.getAttribute('data-key');
+    S.platform[key] = !S.platform[key];
+    save();
+    toast('Saved.');
+    render();
+    return;
+  }
+  if (act === 'openAdmin') {
+    S.hotel = el.getAttribute('data-hotel');
+    S.session = { role: 'admin', email: 'admin@' + S.hotel + '.example', hotel: S.hotel };
+    save();
+    location.hash = '#/admin/home';
+    render();
+    return;
+  }
+  if (act === 'reset') {
+    try { localStorage.removeItem(KEY); } catch (err) {}
+    S = seed();
+    save();
+    UI.modal = null;
+    UI.draft = '';
+    toast('Demo data reset.');
+    location.hash = S.session ? '#/admin/home' : '#/login';
+    render();
+    return;
+  }
+});
+
+document.addEventListener('change', function (e) {
+  var t = e.target;
+  if (!t.getAttribute) return;
+  if (t.getAttribute('data-sel') === 'loginHotel') { UI.loginHotel = t.value; render(); return; }
+  if (t.getAttribute('data-sel') === 'trialDays') {
+    S.platform.trialDays = parseInt(t.value, 10);
+    save();
+    toast('Trial length saved.');
+    render();
+    return;
+  }
+  if (t.getAttribute('data-rate')) {
+    var h = curHotel();
+    var id = t.getAttribute('data-rate');
+    var val = Math.max(0, parseInt(t.value, 10) || 0);
+    S.rates[h.id] = S.rates[h.id] || {};
+    S.rates[h.id][id] = val;
+    var rtName = id;
+    roomTypesOf(h).forEach(function (r) { if (r.id === id) rtName = r.name; });
+    logActivity('Rate for ' + rtName + ' set to ' + money(val) + ' · ' + h.city);
+    save();
+    var flag = document.getElementById('saved-' + id);
+    if (flag) { flag.style.opacity = '1'; setTimeout(function () { flag.style.opacity = '0'; }, 1600); }
+  }
+});
+
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'chatInput') UI.draft = e.target.value;
+  if (e.target.id === 'fbText') UI.fbDraft = e.target.value;
+});
+
+document.addEventListener('submit', function (e) {
+  var form = e.target;
+  var kind = form.getAttribute('data-form');
+  if (!kind) return;
+  e.preventDefault();
+  var h = curHotel();
+
+  if (kind === 'login') {
+    var role = UI.loginRole;
+    var emailEl = document.getElementById('lg-email');
+    var email = emailEl ? emailEl.value : '';
+    S.hotel = role === 'owner' ? S.hotel : (document.getElementById('lg-hotel') ? document.getElementById('lg-hotel').value : S.hotel);
+    S.session = { role: role, email: email, hotel: S.hotel };
+    save();
+    toast('Signed in as ' + (role === 'owner' ? 'platform owner' : role === 'admin' ? 'hotel admin' : 'staff') + '.');
+    location.hash = roleHome(role);
+    render();
+    return;
+  }
+  if (kind === 'chat') {
+    var input = document.getElementById('chatInput');
+    sendMessage(input ? input.value : '');
+    return;
+  }
+  if (kind === 'feedback') {
+    var rating = (UI.modal && UI.modal.rating) || 0;
+    if (!rating) return;
+    var text = document.getElementById('fbText');
+    S.feedback.unshift({
+      id: uid('F'), hotelId: h.id, rating: rating, text: text ? text.value.trim() : '',
+      guest: h.stay.guest, room: h.stay.room, category: 'Guest rating',
+      createdAt: nowTs(), source: 'Guest portal'
+    });
+    logActivity('Guest rating ' + rating + ' received for ' + h.name);
+    UI.modal = null;
+    UI.fbDraft = '';
+    save();
+    toast('Thank you. Your rating reached the hotel dashboard.');
+    render();
+    return;
+  }
+  if (kind === 'room') {
+    var f = form.elements;
+    var name = f.name.value.trim(), view = f.view.value.trim();
+    if (!name || !view) return;
+    S.extraRooms[h.id] = S.extraRooms[h.id] || [];
+    S.extraRooms[h.id].push({
+      id: 'custom-' + (S.extraRooms[h.id].length + 1) + '-' + Math.random().toString(36).slice(2, 5),
+      name: name, view: view, size: parseInt(f.size.value, 10) || 30,
+      guests: parseInt(f.guests.value, 10) || 2, bed: 'King or twin',
+      rate: parseInt(f.rate.value, 10) || 150, breakfast: true, open: true,
+      features: ['Added from the admin screen']
+    });
+    logActivity('Room type added: ' + name + ' · ' + h.city);
+    save();
+    toast(name + ' added. The concierge can quote it now.');
+    render();
+    return;
+  }
+  if (kind === 'staff') {
+    var sf = form.elements;
+    var sname = sf.name.value.trim(), srole = sf.role.value.trim(), semail = sf.email.value.trim();
+    if (!sname || !srole || !semail) return;
+    staffOf(h).push({ name: sname, role: srole, dept: sf.dept.value, email: semail, active: true });
+    logActivity('Staff added: ' + sname + ' · ' + h.city);
+    save();
+    toast(sname + ' added to ' + deptLabel(sf.dept.value) + '.');
+    render();
+    return;
+  }
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && UI.modal) { UI.modal = null; render(); }
+});
+
+window.addEventListener('hashchange', function () { UI.modal = null; render(); });
+window.addEventListener('storage', function (e) {
+  if (e.key !== KEY || !e.newValue) return;
+  try {
+    var parsed = JSON.parse(e.newValue);
+    if (parsed && parsed.v === 2) { S = parsed; render(); }
+  } catch (err) {}
+});
+
+render();
+
+</script>
+</body>
+</html>
